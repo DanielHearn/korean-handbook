@@ -8,7 +8,13 @@
       @side-panel-toggle="toggleSidePanel"
     >
       <template #header>
-        <h2 v-if="!mobile" class="sub-heading">Categories</h2>
+        <div class="category-heading">
+          <h2 v-if="!mobile" class="sub-heading">Categories</h2>
+          <span class="category-count" aria-live="polite" aria-atomic="true">
+            {{ filteredCategories.length }}
+            {{ filteredCategories.length === 1 ? 'category' : 'categories' }}
+          </span>
+        </div>
         <SearchInput
           :value="categoryFilter"
           placeholder="Search categories"
@@ -26,9 +32,15 @@
     <main-panel v-if="category" :class="{ hidden: sidePanelOpen }">
       <header-panel>
         <h1>{{ mobile ? title : category.name }}</h1>
-        <i v-if="mobile && !categoryMenu" class="category-open material-icons" @click="openSearch"
-          >manage_search</i
+        <button
+          v-if="mobile && !categoryMenu"
+          class="category-open"
+          type="button"
+          aria-label="Browse categories"
+          @click="openSearch"
         >
+          <i class="material-icons" aria-hidden="true">manage_search</i>
+        </button>
         <h2 v-if="mobile">{{ category.name }}</h2>
         <h2>
           <NavigationTabs v-if="!mobile && tabs" :items="tabs" :selected="content" />
@@ -44,8 +56,21 @@
     </main-panel>
     <NavigationTabs v-if="mobile && tabs" :items="tabs" :selected="content" />
     <div v-if="mobile && categoryMenu" class="mobile-category-menu">
-      <i class="category-close material-icons" @click="closeSearch">close</i>
-      <h2 class="heading">Categories</h2>
+      <button
+        class="category-close"
+        type="button"
+        aria-label="Close category search"
+        @click="closeSearch"
+      >
+        <i class="material-icons" aria-hidden="true">close</i>
+      </button>
+      <div class="category-heading">
+        <h2 class="heading">Categories</h2>
+        <span class="category-count" aria-live="polite" aria-atomic="true">
+          {{ filteredCategories.length }}
+          {{ filteredCategories.length === 1 ? 'category' : 'categories' }}
+        </span>
+      </div>
       <SearchInput
         :value="categoryFilter"
         placeholder="Search categories"
