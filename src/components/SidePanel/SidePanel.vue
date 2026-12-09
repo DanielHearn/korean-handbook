@@ -116,6 +116,9 @@
     <div class="side-panel-content" :class="{ hidden: !open && mobile }">
       <slot name="content"></slot>
     </div>
+    <div v-if="$slots.footer" class="side-panel-footer">
+      <slot name="footer"></slot>
+    </div>
   </div>
 </template>
 

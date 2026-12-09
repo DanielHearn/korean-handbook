@@ -53,6 +53,7 @@
       </div>
       <footer class="home-footer">
         <p>By <a href="https://danielhearn.co.uk">Daniel Hearn</a>.</p>
+        <UpdateChangelog />
       </footer>
     </main-panel>
     <NavigationTabs v-if="mobile && tabs" :items="tabs" selected="home" />

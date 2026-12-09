@@ -651,6 +651,25 @@ button {
       }
     }
   }
+  .mobile-category-menu__footer {
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    .update-changelog {
+      display: flex;
+    }
+    .update-changelog__trigger {
+      width: 100%;
+      justify-content: flex-start;
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: $white;
+      &:hover,
+      &:focus-visible {
+        background: rgba(255, 255, 255, 0.12);
+        transform: none;
+      }
+    }
+  }
   .no-results {
     color: $white;
   }

@@ -13,6 +13,7 @@ import SearchList from '../../components/SearchList/SearchList.vue';
 import MatchGame from '../../components/MatchGame/MatchGame.vue';
 import TestGame from '../../components/TestGame/TestGame.vue';
 import TypingGame from '../../components/TypingGame/TypingGame.vue';
+import UpdateChangelog from '../../components/UpdateChangelog/UpdateChangelog.vue';
 import { generateTabs } from '@/static/utilities';
 import { TITLES } from '@/static/constants';
 
@@ -30,6 +31,7 @@ export default {
     MatchGame,
     TestGame,
     TypingGame,
+    UpdateChangelog,
   },
   props: {
     id: {

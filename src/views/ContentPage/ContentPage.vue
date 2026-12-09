@@ -28,6 +28,9 @@
           no-results-text="No results found for category search."
         />
       </template>
+      <template #footer>
+        <UpdateChangelog />
+      </template>
     </side-panel>
     <main-panel v-if="category" :class="{ hidden: sidePanelOpen }">
       <header-panel>
@@ -81,6 +84,9 @@
         :active-i-d="id"
         no-results-text="No results found for category search."
       />
+      <div class="mobile-category-menu__footer">
+        <UpdateChangelog />
+      </div>
     </div>
   </div>
 </template>

@@ -5,6 +5,7 @@ import MainPanel from '../../components/MainPanel/MainPanel.vue';
 import SidePanel from '../../components/SidePanel/SidePanel.vue';
 import HeaderPanel from '../../components/HeaderPanel/HeaderPanel.vue';
 import NavigationTabs from '../../components/NavigationTabs/NavigationTabs.vue';
+import UpdateChangelog from '../../components/UpdateChangelog/UpdateChangelog.vue';
 
 export default {
   name: 'HomePage',
@@ -13,6 +14,7 @@ export default {
     SidePanel,
     HeaderPanel,
     NavigationTabs,
+    UpdateChangelog,
   },
   computed: {
     ...mapState(useMobileStore, ['mobile']),

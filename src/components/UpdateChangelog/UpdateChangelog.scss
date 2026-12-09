@@ -1,0 +1,167 @@
+@import './../../scss/variables.scss';
+
+.update-changelog {
+  display: inline-flex;
+
+  &__trigger {
+    display: inline-flex;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid $off-whiter;
+    border-radius: 0.65rem;
+    background: $white;
+    color: $darker;
+    font-size: 0.85rem;
+    font-weight: $bold-weight;
+    transition: border-color $transition-slow, background $transition-slow,
+      transform $transition-slow;
+
+    i {
+      color: $accent;
+      font-size: 1.1rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: rgba(242, 100, 87, 0.55);
+      background: #fff8f6;
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $green;
+      outline-offset: 3px;
+    }
+  }
+
+  &__dialog {
+    width: min(36rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: min(80vh, 42rem);
+    padding: 0;
+    overflow: auto;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 1rem;
+    background: $white;
+    color: $darker;
+    box-shadow: 0 1.5rem 4rem rgba(11, 29, 46, 0.3);
+
+    &::backdrop {
+      background: rgba(11, 29, 46, 0.62);
+      backdrop-filter: blur(4px);
+    }
+  }
+
+  &__content {
+    padding: 1.6rem;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    h2 {
+      margin: 0;
+      color: $darkest;
+      font-size: 1.8rem;
+      letter-spacing: -0.04em;
+    }
+  }
+
+  &__eyebrow {
+    margin: 0 0 0.35rem;
+    color: $accent-dark;
+    font-size: 0.7rem;
+    font-weight: $bold-weight;
+    letter-spacing: 0.1em;
+  }
+
+  &__close {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    min-height: 0;
+    flex: 0 0 auto;
+    place-items: center;
+    padding: 0;
+    border-radius: 0.6rem;
+    background: $off-white;
+    color: $darker;
+
+    &:hover,
+    &:focus-visible {
+      background: #fff0ed;
+      color: $accent-dark;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $green;
+      outline-offset: 2px;
+    }
+  }
+
+  &__intro {
+    margin: 0.65rem 0 1.4rem;
+    color: $dark-grey;
+  }
+
+  &__entries {
+    display: grid;
+    gap: 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      padding: 1.1rem;
+      border: 1px solid $off-whiter;
+      border-radius: 0.8rem;
+      background: linear-gradient(135deg, #fff 0%, #fff8f6 100%);
+    }
+
+    time {
+      color: $accent-dark;
+      font-size: 0.8rem;
+      font-weight: $bold-weight;
+    }
+
+    h3 {
+      margin: 0.3rem 0 0.75rem;
+      color: $darkest;
+      font-size: 1.1rem;
+    }
+
+    ul {
+      display: grid;
+      gap: 0.55rem;
+      margin: 0;
+      padding-left: 1.15rem;
+      color: $dark-grey;
+      line-height: 1.5;
+    }
+
+    li::marker {
+      color: $green;
+    }
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .update-changelog__content {
+    padding: 1.2rem;
+  }
+
+  .update-changelog__header h2 {
+    font-size: 1.55rem;
+  }
+
+  .update-changelog__entries > li {
+    padding: 0.9rem;
+  }
+}
