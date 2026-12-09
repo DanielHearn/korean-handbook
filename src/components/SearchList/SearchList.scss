@@ -12,6 +12,8 @@
       a {
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
         min-height: 2.8rem;
         color: $white;
         font-size: 0.95rem;
@@ -22,6 +24,18 @@
         text-decoration: none;
         &:visited {
           color: $white;
+        }
+        .list-item__new {
+          flex: 0 0 auto;
+          padding: 0.2rem 0.45rem;
+          border-radius: 1rem;
+          background: $accent;
+          color: $white;
+          font-size: 0.62rem;
+          font-weight: $bold-weight;
+          letter-spacing: 0.06em;
+          line-height: 1;
+          text-transform: uppercase;
         }
       }
       &.active {

@@ -16,6 +16,7 @@ import TypingGame from '../../components/TypingGame/TypingGame.vue';
 import UpdateChangelog from '../../components/UpdateChangelog/UpdateChangelog.vue';
 import { generateTabs } from '@/static/utilities';
 import { TITLES } from '@/static/constants';
+import { getRecentlyAddedCategoryIds } from '@/static/utilities';
 
 export default {
   name: 'ContentPage',
@@ -56,23 +57,35 @@ export default {
   computed: {
     ...mapState(useMobileStore, ['mobile', 'categoryMenu']),
     filteredCategories: function () {
+      const recentlyAddedIds = getRecentlyAddedCategoryIds(Categories);
       const createListItem = (cats) =>
         cats.map((cat) => {
           return {
             name: cat.name,
             id: cat.id,
+            isNew: recentlyAddedIds.has(cat.id),
             link: `/content/${cat.id}/${this.content}`,
           };
         });
 
       if (!this.categoryFilter.length) {
-        return createListItem(Object.values(Categories));
+        const categoryValues = Object.values(Categories);
+        const newCategories = categoryValues.filter((category) =>
+          recentlyAddedIds.has(category.id)
+        );
+        const existingCategories = categoryValues.filter(
+          (category) => !recentlyAddedIds.has(category.id)
+        );
+        return createListItem([...newCategories, ...existingCategories]);
       }
 
       return createListItem(
-        Object.values(Categories).filter(
-          (cat) => cat.name.toLowerCase().indexOf(this.categoryFilter.toLowerCase()) > -1
-        )
+        Object.values(Categories)
+          .filter((cat) => cat.name.toLowerCase().indexOf(this.categoryFilter.toLowerCase()) > -1)
+          .sort(
+            (first, second) =>
+              Number(recentlyAddedIds.has(second.id)) - Number(recentlyAddedIds.has(first.id))
+          )
       );
     },
     tabs: function () {

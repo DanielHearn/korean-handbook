@@ -19,6 +19,16 @@ export const shuffleArray = function (array) {
     .map(({ value }) => value);
 };
 
+export const getRecentlyAddedCategoryIds = (categories, limit = 3) => {
+  return new Set(
+    Object.values(categories)
+      .filter((category) => category.dateAdded)
+      .sort((first, second) => second.dateAdded.localeCompare(first.dateAdded))
+      .slice(0, limit)
+      .map((category) => category.id)
+  );
+};
+
 export const generateTabs = (mobile = false, id = 'top_100') => {
   let tabs = [
     {

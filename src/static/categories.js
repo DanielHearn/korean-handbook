@@ -2,6 +2,7 @@ export const Categories = {
   top_100: {
     name: 'Top 100 Words',
     id: 'top_100',
+    dateAdded: '2023-01-29',
     korean: 'Top 100 Words',
     columns: [
       { id: 'e', name: 'English' },
@@ -111,6 +112,7 @@ export const Categories = {
   conjunctions: {
     name: 'Conjunctions',
     id: 'conjunctions',
+    dateAdded: '2019-09-20',
     korean: '접속사',
     columns: [
       { id: 'e', name: 'English' },
@@ -131,6 +133,7 @@ export const Categories = {
   verbs: {
     name: 'Essential Verbs',
     id: 'verbs',
+    dateAdded: '2019-09-20',
     korean: '동사',
     columns: [
       { id: 'e', name: 'English' },
@@ -171,6 +174,7 @@ export const Categories = {
   continents: {
     name: 'Continents',
     id: 'continents',
+    dateAdded: '2019-09-20',
     korean: '대륙',
     columns: [
       { id: 'e', name: 'English' },
@@ -191,6 +195,7 @@ export const Categories = {
   months: {
     name: 'Months',
     id: 'months',
+    dateAdded: '2019-09-20',
     korean: '달',
     columns: [
       { id: 'e', name: 'English' },
@@ -218,6 +223,7 @@ export const Categories = {
   time: {
     name: 'Time',
     id: 'time',
+    dateAdded: '2019-09-20',
     korean: '시간',
     columns: [
       { id: 'e', name: 'English' },
@@ -250,6 +256,7 @@ export const Categories = {
   seasons: {
     name: 'Seasons',
     id: 'seasons',
+    dateAdded: '2019-09-20',
     korean: '계절',
     columns: [
       { id: 'e', name: 'English' },
@@ -266,6 +273,7 @@ export const Categories = {
   weather: {
     name: 'Weather',
     id: 'weather',
+    dateAdded: '2019-09-20',
     korean: '날씨',
     columns: [
       { id: 'e', name: 'English' },
@@ -307,6 +315,7 @@ export const Categories = {
   buildings: {
     name: 'Buildings',
     id: 'buildings',
+    dateAdded: '2019-09-20',
     korean: '건물',
     columns: [
       { id: 'e', name: 'English' },
@@ -368,6 +377,7 @@ export const Categories = {
   furniture: {
     name: 'Furniture',
     id: 'furniture',
+    dateAdded: '2019-09-20',
     korean: '가구',
     columns: [
       { id: 'e', name: 'English' },
@@ -391,6 +401,7 @@ export const Categories = {
   counter_words: {
     name: 'Counter Words',
     id: 'counter_words',
+    dateAdded: '2019-09-20',
     korean: '수분류사',
     columns: [
       { id: 'e', name: 'English' },
@@ -447,6 +458,7 @@ export const Categories = {
   transportation: {
     name: 'Transportation',
     id: 'transportation',
+    dateAdded: '2019-09-20',
     korean: '교통 수단',
     columns: [
       { id: 'e', name: 'English' },
@@ -481,6 +493,7 @@ export const Categories = {
   sino_korean_numbers: {
     name: 'Sino Numbers',
     id: 'sino_korean_numbers',
+    dateAdded: '2019-09-20',
     korean: '숫자',
     columns: [
       { id: 'e', name: 'English' },
@@ -524,6 +537,7 @@ export const Categories = {
   native_korean_numbers: {
     name: 'Native Numbers',
     id: 'native_korean_numbers',
+    dateAdded: '2019-09-20',
     korean: '한국어 숫자',
     columns: [
       { id: 'e', name: 'English' },
@@ -562,6 +576,7 @@ export const Categories = {
   directions: {
     name: 'Directions',
     id: 'directions',
+    dateAdded: '2019-09-20',
     korean: '방향',
     columns: [
       { id: 'e', name: 'English' },
@@ -583,6 +598,7 @@ export const Categories = {
   days_of_the_week: {
     name: 'Days of the Week',
     id: 'days_of_the_week',
+    dateAdded: '2019-09-20',
     korean: '날',
     columns: [
       { id: 'e', name: 'English' },
@@ -601,6 +617,7 @@ export const Categories = {
   jobs: {
     name: 'Jobs',
     id: 'jobs',
+    dateAdded: '2019-09-20',
     korean: '직업',
     columns: [
       { id: 'e', name: 'English' },
@@ -676,6 +693,7 @@ export const Categories = {
   animals: {
     name: 'Animals',
     id: 'animals',
+    dateAdded: '2019-09-20',
     korean: '동물',
     columns: [
       { id: 'e', name: 'English' },
@@ -762,6 +780,7 @@ export const Categories = {
   colors: {
     name: 'Colors',
     id: 'colors',
+    dateAdded: '2019-09-20',
     korean: '색깔',
     columns: [
       { id: 'e', name: 'English' },
@@ -788,6 +807,7 @@ export const Categories = {
   family: {
     name: 'Family',
     id: 'family',
+    dateAdded: '2019-09-25',
     korean: '가족',
     columns: [
       { id: 'e', name: 'English' },
@@ -821,6 +841,7 @@ export const Categories = {
   consonants: {
     name: 'Consonants',
     id: 'consonants',
+    dateAdded: '2019-09-26',
     korean: '자음',
     columns: [
       { id: 'e', name: 'English' },
@@ -852,6 +873,7 @@ export const Categories = {
   vowels: {
     name: 'Vowels',
     id: 'vowels',
+    dateAdded: '2019-09-27',
     korean: '모음',
     columns: [
       { id: 'e', name: 'English' },
@@ -884,6 +906,7 @@ export const Categories = {
   parts_of_the_body: {
     name: 'Parts of the Body',
     id: 'parts_of_the_body',
+    dateAdded: '2019-10-06',
     korean: '몸 부위들',
     columns: [
       { id: 'e', name: 'English' },
@@ -942,6 +965,7 @@ export const Categories = {
   drinks: {
     name: 'Drinks',
     id: 'drinks',
+    dateAdded: '2022-09-22',
     korean: '음료',
     columns: [
       { id: 'e', name: 'English' },
@@ -981,6 +1005,7 @@ export const Categories = {
   shapes: {
     name: 'Shapes',
     id: 'shapes',
+    dateAdded: '2023-07-22',
     korean: '모양들',
     columns: [
       { id: 'e', name: 'English' },
@@ -1005,6 +1030,7 @@ export const Categories = {
   technology: {
     name: 'Technology',
     id: 'technology',
+    dateAdded: '2023-07-30',
     korean: '기술',
     columns: [
       { id: 'e', name: 'English' },
@@ -1045,6 +1071,7 @@ export const Categories = {
   emotions: {
     name: 'Emotions',
     id: 'emotions',
+    dateAdded: '2023-08-02',
     korean: '감정',
     columns: [
       { id: 'e', name: 'English' },
@@ -1084,6 +1111,7 @@ export const Categories = {
   airport: {
     name: 'Airport',
     id: 'airport',
+    dateAdded: '2023-08-03',
     korean: '공항',
     columns: [
       { id: 'e', name: 'English' },
@@ -1126,6 +1154,7 @@ export const Categories = {
   bathroom: {
     name: 'Bathroom',
     id: 'bathroom',
+    dateAdded: '2023-08-05',
     korean: '욕실',
     columns: [
       { id: 'e', name: 'English' },
@@ -1233,6 +1262,7 @@ export const Categories = {
   kitchen: {
     name: 'Kitchen',
     id: 'kitchen',
+    dateAdded: '2023-08-05',
     korean: '부엌',
     columns: [
       { id: 'e', name: 'English' },
@@ -1416,6 +1446,7 @@ export const Categories = {
   korean_holidays: {
     name: 'Korean Holidays',
     id: 'korean_holidays',
+    dateAdded: '2026-12-09',
     korean: '한국의 명절과 공휴일',
     columns: [
       { id: 'e', name: 'English' },
@@ -1454,6 +1485,7 @@ export const Categories = {
   sports: {
     name: 'Sports',
     id: 'sports',
+    dateAdded: '2026-12-09',
     korean: '운동과 스포츠',
     columns: [
       { id: 'e', name: 'English' },
@@ -1501,6 +1533,7 @@ export const Categories = {
   household_appliances: {
     name: 'Household Appliances',
     id: 'household_appliances',
+    dateAdded: '2026-12-09',
     korean: '가전제품',
     columns: [
       { id: 'e', name: 'English' },
@@ -1539,6 +1572,7 @@ export const Categories = {
   law_and_crime: {
     name: 'Law and Crime ',
     id: 'law_and_crime',
+    dateAdded: '2023-08-05',
     korean: '법와 범죄',
     columns: [
       { id: 'e', name: 'English' },
@@ -1714,6 +1748,7 @@ export const Categories = {
   music: {
     name: 'Music',
     id: 'music',
+    dateAdded: '2023-08-05',
     korean: '음악',
     columns: [
       { id: 'e', name: 'English' },

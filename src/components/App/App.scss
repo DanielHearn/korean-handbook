@@ -234,6 +234,79 @@ body,
   .home-section {
     width: 100%;
   }
+  .home-section--new {
+    margin-bottom: $spacing * 2;
+  }
+  .new-category-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .new-category-link {
+    position: relative;
+    display: flex;
+    min-height: 7rem;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.1rem;
+    border: 1px solid $off-whiter;
+    border-radius: 0.75rem;
+    background: $white;
+    box-shadow: 0 0.3rem 1rem rgba(16, 40, 63, 0.04);
+    color: $darkest;
+    text-decoration: none;
+    transition: border-color $transition-slow, box-shadow $transition-slow,
+      transform $transition-slow;
+    &:hover,
+    &:focus-visible {
+      border-color: rgba(242, 100, 87, 0.55);
+      box-shadow: 0 0.75rem 1.5rem rgba(16, 40, 63, 0.09);
+      transform: translateY(-3px);
+    }
+    &:focus-visible {
+      outline: 2px solid $green;
+      outline-offset: 3px;
+    }
+  }
+  .new-category-link__icon {
+    display: grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 0.7rem;
+    background: #fff0ed;
+    color: $accent-dark;
+  }
+  .new-category-link__copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .new-category-link__name {
+    color: $darker;
+    font-size: 1.05rem;
+    font-weight: $bold-weight;
+  }
+  .new-category-link__korean {
+    color: $dark-grey;
+    font-size: 0.88rem;
+  }
+  .new-category-link__badge {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: 1rem;
+    background: $accent;
+    color: $white;
+    font-size: 0.62rem;
+    font-weight: $bold-weight;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
   .home-section__heading {
     display: flex;
     align-items: flex-end;
@@ -764,6 +837,13 @@ button {
   }
   .main {
     gap: 0;
+    .new-category-links {
+      grid-template-columns: 1fr;
+      width: 100%;
+    }
+    .new-category-link {
+      min-height: 5.5rem;
+    }
   }
   .main-panel {
     margin: 0;

@@ -7,7 +7,10 @@
         :class="{ active: activeID === item.id }"
         class="list-item"
       >
-        <router-link :to="item.link">{{ item.name }}</router-link>
+        <router-link :to="item.link">
+          <span>{{ item.name }}</span>
+          <span v-if="item.isNew" class="list-item__new" aria-label="New category">New</span>
+        </router-link>
       </li>
     </ul>
     <ul v-else class="text-list no-results">

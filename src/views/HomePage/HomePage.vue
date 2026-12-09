@@ -24,6 +24,27 @@
         </div>
       </header-panel>
       <div class="page-content">
+        <section class="home-section home-section--new" aria-labelledby="home-new-heading">
+          <div class="home-section__heading">
+            <div>
+              <h2 id="home-new-heading">New categories</h2>
+            </div>
+          </div>
+          <div class="new-category-links">
+            <router-link
+              v-for="category in newCategories"
+              :key="category.id"
+              :to="`/content/${category.id}/info`"
+              class="new-category-link"
+            >
+              <span class="new-category-link__copy">
+                <span class="new-category-link__name">{{ category.name }}</span>
+                <span class="new-category-link__korean" lang="ko">{{ category.korean }}</span>
+              </span>
+              <span class="new-category-link__badge">New</span>
+            </router-link>
+          </div>
+        </section>
         <section class="home-section" aria-labelledby="home-tools-heading">
           <div class="home-section__heading">
             <div>
