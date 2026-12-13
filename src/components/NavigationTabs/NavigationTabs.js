@@ -32,7 +32,10 @@ export default {
       const targetRef = this.$refs.items?.querySelector(`[data-slug="${this.selected}"]`);
 
       if (targetRef) {
-        const targetLink = targetRef.querySelector('a');
+        const targetLink = targetRef.querySelector('a, .tabs-item-disabled');
+        if (!targetLink) {
+          return;
+        }
         const spacingWidth = parseFloat(getComputedStyle(targetLink).borderRightWidth);
 
         this.dashWidth = targetLink.offsetWidth - spacingWidth;

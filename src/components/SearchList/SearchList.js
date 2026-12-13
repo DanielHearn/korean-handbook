@@ -11,6 +11,10 @@ export default {
       required: true,
       default: null,
     },
+    pinnedItem: {
+      type: Object,
+      default: null,
+    },
     noResultsText: {
       type: String,
       required: true,

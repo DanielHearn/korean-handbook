@@ -44,7 +44,41 @@
           font-weight: $bold-weight;
         }
       }
-      &:hover:not(.active) {
+      &--pinned {
+        position: sticky;
+        top: -0.7em;
+        z-index: 99999;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        background: $darker;
+        box-shadow: 0 0.4rem 0.6rem rgba(0, 0, 0, 0.16);
+        a {
+          font-weight: $medium-weight;
+        }
+        .list-item__name {
+          display: flex;
+          align-items: center;
+          gap: 0.45rem;
+          .material-icons {
+            color: $green;
+            font-size: 1.05rem;
+          }
+        }
+        .list-item__count {
+          display: inline-grid;
+          min-width: 1.35rem;
+          height: 1.35rem;
+          flex: 0 0 auto;
+          place-items: center;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.12);
+          color: $white;
+          font-size: 0.75rem;
+        }
+        &:hover:not(.active) {
+          background: $darkest;
+        }
+      }
+      &:hover:not(.active):not(.list-item--pinned) {
         background: rgba(255, 255, 255, 0.08);
       }
       &:focus-within {

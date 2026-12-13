@@ -1,5 +1,6 @@
 import { mapState, mapActions } from 'pinia';
 import { useMobileStore } from '@/stores/mobile';
+import { useBookmarksStore } from '@/stores/bookmarks';
 
 import { Categories } from '../../static/categories.js';
 import MainPanel from '../../components/MainPanel/MainPanel.vue';
@@ -11,11 +12,12 @@ import SearchInput from '../../components/SearchInput/SearchInput.vue';
 import RandomWordGenerator from '../../components/RandomWordGenerator/RandomWordGenerator.vue';
 import SearchList from '../../components/SearchList/SearchList.vue';
 import MatchGame from '../../components/MatchGame/MatchGame.vue';
+import { MINIMUM_NUMBER_OF_WORDS } from '@/components/MatchGame/constants';
 import TestGame from '../../components/TestGame/TestGame.vue';
 import TypingGame from '../../components/TypingGame/TypingGame.vue';
 import UpdateChangelog from '../../components/UpdateChangelog/UpdateChangelog.vue';
 import { generateTabs } from '@/static/utilities';
-import { TITLES } from '@/static/constants';
+import { BOOKMARKS_CATEGORY_ID, BOOKMARKS_CATEGORY_NAME, TITLES } from '@/static/constants';
 import { getRecentlyAddedCategoryIds } from '@/static/utilities';
 
 export default {
@@ -48,7 +50,6 @@ export default {
   },
   data: function () {
     return {
-      category: null,
       categoryFilter: '',
       sidePanelOpen: false,
       sidePanelOpenInitially: false,
@@ -56,6 +57,36 @@ export default {
   },
   computed: {
     ...mapState(useMobileStore, ['mobile', 'categoryMenu']),
+    ...mapState(useBookmarksStore, ['bookmarks']),
+    canPlayMatch: function () {
+      return this.category?.words.length >= MINIMUM_NUMBER_OF_WORDS;
+    },
+    bookmarksCategoryItem: function () {
+      return {
+        id: BOOKMARKS_CATEGORY_ID,
+        name: BOOKMARKS_CATEGORY_NAME,
+        link: '/bookmarks',
+        count: this.bookmarks.length,
+      };
+    },
+    category: function () {
+      if (this.id === BOOKMARKS_CATEGORY_ID) {
+        const columns = [
+          { id: 'e', name: 'English' },
+          { id: 'k', name: 'Korean' },
+        ];
+        if (this.bookmarks.some((word) => Object.prototype.hasOwnProperty.call(word, 'n'))) {
+          columns.push({ id: 'n', name: 'Number System' });
+        }
+        return {
+          name: BOOKMARKS_CATEGORY_NAME,
+          id: BOOKMARKS_CATEGORY_ID,
+          columns,
+          words: this.bookmarks,
+        };
+      }
+      return Categories[this.id] || null;
+    },
     filteredCategories: function () {
       const recentlyAddedIds = getRecentlyAddedCategoryIds(Categories);
       const createListItem = (cats) =>
@@ -89,7 +120,9 @@ export default {
       );
     },
     tabs: function () {
-      return generateTabs(this.mobile, this.id);
+      return generateTabs(this.mobile, this.id).map((tab) =>
+        tab.slug === 'match' ? { ...tab, disabled: !this.canPlayMatch } : tab
+      );
     },
     title: function () {
       return TITLES[this.content];
@@ -114,16 +147,14 @@ export default {
   mounted: function () {
     this.loadCategory();
 
-    if (this.mobile && !Object.keys(this.category).length) {
+    if (this.mobile && !this.category) {
       this.sidePanelOpenInitially = true;
     }
   },
   methods: {
     ...mapActions(useMobileStore, ['setCategoryMenu']),
     loadCategory: function () {
-      if (Categories.hasOwnProperty(this.id)) {
-        this.category = Categories[this.id];
-      } else if (this.id.length) {
+      if (!this.category && this.id.length) {
         this.$router.push({ path: '/' });
       }
     },

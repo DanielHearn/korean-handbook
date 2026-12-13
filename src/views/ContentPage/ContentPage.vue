@@ -11,8 +11,8 @@
         <div class="category-heading">
           <h2 v-if="!mobile" class="sub-heading">Categories</h2>
           <span class="category-count" aria-live="polite" aria-atomic="true">
-            {{ filteredCategories.length }}
-            {{ filteredCategories.length === 1 ? 'category' : 'categories' }}
+            {{ filteredCategories.length + 1 }}
+            {{ filteredCategories.length === 0 ? 'category' : 'categories' }}
           </span>
         </div>
         <SearchInput
@@ -25,6 +25,7 @@
         <SearchList
           :items="filteredCategories"
           :active-i-d="id"
+          :pinned-item="bookmarksCategoryItem"
           no-results-text="No results found for category search."
         />
       </template>
@@ -50,11 +51,28 @@
         </h2>
       </header-panel>
       <div v-if="category" class="page-content">
-        <DataTable v-if="content === 'info'" :rows="category.words" :columns="category.columns" />
-        <RandomWordGenerator v-if="content === 'flashcard'" :category="category" />
-        <MatchGame v-if="content === 'match'" :category="category" />
-        <TestGame v-if="content === 'test'" :category="category" />
-        <TypingGame v-if="content === 'typing'" :category="category" />
+        <p
+          v-if="content !== 'info' && content !== 'match' && !category.words.length"
+          class="text bookmarks-empty"
+        >
+          Bookmark words from a category to practice them here.
+        </p>
+        <p v-if="content === 'match' && !canPlayMatch" class="text bookmarks-empty" role="status">
+          Matching needs at least 3 words in this category.
+        </p>
+        <DataTable
+          v-if="content === 'info'"
+          :rows="category.words"
+          :columns="category.columns"
+          empty-message="No bookmarked words yet. Bookmark words from a category to see them here."
+        />
+        <RandomWordGenerator
+          v-if="content === 'flashcard' && category.words.length"
+          :category="category"
+        />
+        <MatchGame v-if="content === 'match' && canPlayMatch" :category="category" />
+        <TestGame v-if="content === 'test' && category.words.length" :category="category" />
+        <TypingGame v-if="content === 'typing' && category.words.length" :category="category" />
       </div>
     </main-panel>
     <NavigationTabs v-if="mobile && tabs" :items="tabs" :selected="content" />
@@ -70,8 +88,8 @@
       <div class="category-heading">
         <h2 class="heading">Categories</h2>
         <span class="category-count" aria-live="polite" aria-atomic="true">
-          {{ filteredCategories.length }}
-          {{ filteredCategories.length === 1 ? 'category' : 'categories' }}
+          {{ filteredCategories.length + 1 }}
+          {{ filteredCategories.length === 0 ? 'category' : 'categories' }}
         </span>
       </div>
       <SearchInput
@@ -82,6 +100,7 @@
       <SearchList
         :items="filteredCategories"
         :active-i-d="id"
+        :pinned-item="bookmarksCategoryItem"
         no-results-text="No results found for category search."
       />
       <div class="mobile-category-menu__footer">

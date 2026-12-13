@@ -1,8 +1,12 @@
 import { getRandomIndexFromArray, shuffleArray } from '../../static/utilities.js';
 import { NUMBER_OF_CHARACTERS } from './constants';
+import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
 
 export default {
   name: 'Test',
+  components: {
+    BookmarkButton,
+  },
   props: {
     category: {
       type: Object,
@@ -40,31 +44,23 @@ export default {
       const newWord = words[wordIndex];
       this.numberOfSteps = newWord.k.length;
 
-      let koreanCharacters = [];
-      for (const otherWordIndex in words) {
+      const koreanCharacters = new Set();
+      words.forEach((otherWord, otherWordIndex) => {
         if (otherWordIndex !== wordIndex) {
-          const otherWord = words[otherWordIndex];
-          koreanCharacters = koreanCharacters.concat([...otherWord.k]);
+          for (const character of otherWord.k) {
+            if (character !== ' ') {
+              koreanCharacters.add(character);
+            }
+          }
         }
-      }
+      });
 
       let i = 0;
       while (i < this.numberOfSteps) {
         const letter = newWord.k[i];
-        let charactersForStep = [];
-        while (charactersForStep.length < NUMBER_OF_CHARACTERS - 1) {
-          const newCharacter = koreanCharacters[getRandomIndexFromArray(koreanCharacters)];
-          if (
-            !charactersForStep.includes(newCharacter) &&
-            newCharacter !== ' ' &&
-            newCharacter !== letter
-          ) {
-            charactersForStep.push(newCharacter);
-          }
-        }
-
-        charactersForStep.push(letter);
-        this.generatedCharacters[i + 1] = shuffleArray(charactersForStep);
+        const otherCharacters = [...koreanCharacters].filter((character) => character !== letter);
+        const charactersForStep = shuffleArray(otherCharacters).slice(0, NUMBER_OF_CHARACTERS - 1);
+        this.generatedCharacters[i + 1] = shuffleArray([...charactersForStep, letter]);
         i++;
       }
 

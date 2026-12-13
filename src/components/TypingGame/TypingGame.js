@@ -2,6 +2,7 @@ import { getRandomIndexFromArray, shuffleArray } from '../../static/utilities.js
 import TextInput from '../../components/TextInput/TextInput.vue';
 import { mapState } from 'pinia';
 import { useMobileStore } from '@/stores/mobile';
+import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
 
 const DURATION = 60;
 
@@ -9,6 +10,7 @@ export default {
   name: 'TypingGame',
   components: {
     TextInput,
+    BookmarkButton,
   },
   props: {
     category: {

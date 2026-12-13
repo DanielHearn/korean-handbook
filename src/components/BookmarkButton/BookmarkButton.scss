@@ -1,0 +1,32 @@
+@import './../../scss/variables.scss';
+
+.bookmark-button {
+  display: inline-flex;
+  width: 2.5rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid $off-whiter;
+  border-radius: 50%;
+  background: $white;
+  color: $dark-grey;
+  cursor: pointer;
+  transition: background $transition-fast, border-color $transition-fast, color $transition-fast;
+  &:hover,
+  &:focus-visible,
+  &[aria-pressed='true'] {
+    border-color: rgba(93, 97, 218, 0.3);
+    background: rgba(93, 97, 218, 0.1);
+    color: $accent;
+  }
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+  .material-icons {
+    font-size: 1.2rem;
+  }
+}

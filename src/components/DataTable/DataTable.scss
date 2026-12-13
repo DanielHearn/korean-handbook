@@ -34,7 +34,9 @@
       row-gap: $spacing;
       column-gap: $spacing;
       padding: $spacing;
+      padding-right: calc($spacing + 2.5rem);
       grid-template-columns: repeat(auto-fit, minmax(min-content, 10em));
+      position: relative;
       border-bottom: 1px $off-white solid;
       transition: background $transition-fast;
       &:hover {
@@ -44,6 +46,42 @@
         word-break: break-word;
         margin: 0;
         line-height: 1.45;
+      }
+      .word-value {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc($spacing / 2);
+      }
+      .bookmark-toggle {
+        display: inline-flex;
+        position: absolute;
+        top: 50%;
+        right: $spacing;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: $dark-grey;
+        cursor: pointer;
+        transform: translateY(-50%);
+        transition: background $transition-fast, color $transition-fast;
+        &:hover,
+        &:focus-visible,
+        &[aria-pressed='true'] {
+          background: rgba(93, 97, 218, 0.1);
+          color: $accent;
+        }
+        &:focus-visible {
+          outline: 2px solid $accent;
+          outline-offset: 2px;
+        }
       }
       &:last-child {
         border-bottom: none;
@@ -62,6 +100,7 @@
       top: 0;
       background: $white;
       padding: 0;
+      z-index: 10;
       .grid-item {
         border: none;
       }

@@ -67,6 +67,30 @@
     border-radius: $border-radius;
     gap: $spacing;
   }
+  &-words-heading {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing;
+  }
+  &-currentWordRow {
+    display: flex;
+    position: relative;
+    width: 100%;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: $spacing;
+    .TypingGame-word {
+      margin-bottom: 0;
+    }
+    .bookmark-button {
+      position: absolute;
+      right: 0;
+      flex: 0 0 auto;
+    }
+  }
   &-word {
     display: flex;
     flex-direction: row;

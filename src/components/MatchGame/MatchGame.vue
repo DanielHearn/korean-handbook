@@ -47,6 +47,7 @@
             <span>{{ word.e }}</span>
             <i class="material-icons" aria-hidden="true">link</i>
             <span>{{ word.k }}</span>
+            <BookmarkButton v-if="completedWords.length === numberOfWords" :word="word" />
           </div>
         </div>
       </div>

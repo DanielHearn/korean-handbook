@@ -67,6 +67,22 @@
       background: $red;
     }
   }
+  .match-korean {
+    display: flex;
+    align-items: center;
+    gap: calc($spacing / 2);
+    > .button--secondary {
+      min-width: 0;
+      flex: 1;
+    }
+    .bookmark-button {
+      flex: 0 0 auto;
+      width: 2.75rem;
+      min-width: 2.75rem;
+      height: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
   &-completed {
     padding-top: $spacing;
     &__heading {

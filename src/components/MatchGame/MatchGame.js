@@ -1,8 +1,12 @@
 import { getRandomIndexFromArray, shuffleArray } from '../../static/utilities.js';
 import { NUMBER_OF_WORDS } from './constants';
+import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
 
 export default {
   name: 'MatchGame',
+  components: {
+    BookmarkButton,
+  },
   props: {
     category: {
       type: Object,
@@ -40,9 +44,8 @@ export default {
             const word = this.unsortedWords[selected.e];
             this.completedWords = [
               {
+                ...word,
                 id: `${word.e}_${word.k}`,
-                e: word.e,
-                k: word.k,
               },
             ].concat(this.completedWords);
           } else {

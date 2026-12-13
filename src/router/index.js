@@ -1,6 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router';
 import HomePage from '../views/HomePage/HomePage.vue';
 import { Categories } from '@/static/categories';
+import { BOOKMARKS_CATEGORY_ID, BOOKMARKS_CATEGORY_NAME } from '@/static/constants';
 
 const titleEnd = ' - The Korean Handbook';
 
@@ -13,6 +14,17 @@ const routes = [
     meta: {
       title: () => {
         return `Home ${titleEnd}`;
+      },
+    },
+  },
+  {
+    name: 'bookmarks',
+    path: '/bookmarks',
+    props: { id: BOOKMARKS_CATEGORY_ID, content: 'info' },
+    component: () => import(/* webpackChunkName: "info" */ '../views/ContentPage/ContentPage.vue'),
+    meta: {
+      title: () => {
+        return `${BOOKMARKS_CATEGORY_NAME}${titleEnd}`;
       },
     },
   },
@@ -118,7 +130,9 @@ const router = createRouter({
 router.afterEach((to, from, next) => {
   let category = null;
   if (to.params.id) {
-    category = Categories[to.params.id];
+    category =
+      Categories[to.params.id] ||
+      (to.params.id === BOOKMARKS_CATEGORY_ID ? { name: BOOKMARKS_CATEGORY_NAME } : null);
   }
   document.title = to.meta.title(to, category);
   if (next) {

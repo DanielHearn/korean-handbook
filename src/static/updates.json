@@ -1,7 +1,14 @@
 [
   {
+    "date": "2026-12-10",
+    "title": "Added bookmarks",
+    "changes": [
+      "Added bookmarks and a dedicated saved-words category for focused practice."
+    ]
+  },
+  {
     "date": "2026-12-09",
-    "title": "A refreshed learning experience",
+    "title": "Refreshed UI",
     "changes": [
       "Added a redesigned home page.",
       "Improved search and category UI.",
@@ -10,7 +17,7 @@
   },
   {
     "date": "2026-10-03",
-    "title": "Navigation and controls, polished",
+    "title": "Navigation and controls",
     "changes": [
       "Improved spacing between category navigation and learning content on desktop.",
       "Made buttons, tabs, and practice controls easier to use."

@@ -8,13 +8,20 @@
         :class="{
           'tabs-item': 'tabs-item',
           'tabs-item--selected': item.slug === selected,
+          'tabs-item--disabled': item.disabled,
         }"
-        @click="updateDash"
+        @click="!item.disabled && updateDash()"
       >
-        <router-link :to="item.url"
+        <router-link v-if="!item.disabled" :to="item.url"
           ><i v-if="item.icon && mobile" class="material-icons">{{ item.icon }}</i
           >{{ item.name }}</router-link
         >
+        <span v-else class="tabs-item-disabled" aria-disabled="true">
+          <i v-if="item.icon && mobile" class="material-icons" aria-hidden="true">{{
+            item.icon
+          }}</i>
+          {{ item.name }}
+        </span>
       </div>
       <div
         v-if="!mobile"

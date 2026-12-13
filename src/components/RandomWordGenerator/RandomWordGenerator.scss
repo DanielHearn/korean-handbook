@@ -15,6 +15,10 @@
     &--test {
       cursor: pointer;
     }
+    .bookmark-button {
+      align-self: flex-end;
+      margin-top: calc($spacing / 2);
+    }
   }
 
   &-content {

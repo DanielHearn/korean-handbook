@@ -18,10 +18,34 @@
     font-size: 1em;
     transition: color $transition-slow, background $transition-slow;
     user-select: none;
+    &-disabled {
+      display: flex;
+      flex: 0 0 auto;
+      justify-content: center;
+      align-items: center;
+      min-height: 2.75rem;
+      min-width: max-content;
+      padding: 0.45em 0.75em;
+      padding-bottom: 0.35em;
+      color: $dark-grey;
+      opacity: 0.65;
+      cursor: not-allowed;
+      i {
+        padding-right: calc($spacing / 4);
+      }
+    }
     &:hover,
     &:active {
       cursor: pointer;
       background: $off-white;
+    }
+    &--disabled {
+      cursor: not-allowed;
+      &:hover,
+      &:active {
+        background: transparent;
+        cursor: not-allowed;
+      }
     }
     &--selected {
       color: $accent !important;
@@ -74,7 +98,8 @@
   }
   &--mobile {
     z-index: 10;
-    .tabs-item a {
+    .tabs-item a,
+    .tabs-item-disabled {
       width: 100%;
       flex: 1 1 auto;
       height: 100%;

@@ -7,7 +7,10 @@
         </p>
         <div class="test-content">
           <div class="test-prompt">
-            <span class="test-label">English word</span>
+            <div class="test-prompt__heading">
+              <span class="test-label">English word</span>
+              <BookmarkButton :word="word" />
+            </div>
             <div class="test-word">{{ word.e }}</div>
           </div>
           <div class="test-progress">

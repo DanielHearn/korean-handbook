@@ -101,6 +101,12 @@
 
   &-prompt {
     background: $off-white;
+    &__heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: $spacing;
+    }
   }
 
   &-word {

@@ -124,7 +124,7 @@
             font-weight: $medium-weight;
           }
         }
-        &:hover:not(.active) {
+        &:hover:not(.active):not(.list-item--pinned) {
           background: rgba(255, 255, 255, 0.08);
         }
         &:focus-within {

@@ -1,6 +1,7 @@
 import SwitchInput from '../SwitchInput/SwitchInput.vue';
 import RadioInput from '../RadioInput/RadioInput.vue';
 import OptionRow from '../OptionRow/OptionRow.vue';
+import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
 import { getRandomIndexFromArray } from './../../static/utilities.js';
 import { Categories } from './../../static/categories.js';
 
@@ -10,6 +11,7 @@ export default {
     SwitchInput,
     RadioInput,
     OptionRow,
+    BookmarkButton,
   },
   props: {
     category: {

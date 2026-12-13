@@ -1,4 +1,6 @@
 import SearchInput from '../SearchInput/SearchInput.vue';
+import { mapState, mapActions } from 'pinia';
+import { useBookmarksStore } from '@/stores/bookmarks';
 
 export default {
   name: 'DataTable',
@@ -16,6 +18,13 @@ export default {
       required: true,
       default: () => [],
     },
+    emptyMessage: {
+      type: String,
+      default: 'No words to show.',
+    },
+  },
+  computed: {
+    ...mapState(useBookmarksStore, ['isBookmarked']),
   },
   data: function () {
     return {
@@ -37,6 +46,10 @@ export default {
     },
   },
   methods: {
+    ...mapActions(useBookmarksStore, ['toggleBookmark']),
+    bookmarkLabel: function (word) {
+      return this.isBookmarked(word) ? `Remove ${word.k} from bookmarks` : `Bookmark ${word.k}`;
+    },
     filterWords: function () {
       if (this.rows) {
         if (!this.search.length) {
