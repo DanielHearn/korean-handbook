@@ -1086,13 +1086,20 @@ button {
       justify-content: center;
       padding: 0;
       margin: 0;
-      a {
+      a,
+      .tabs-item-disabled {
         gap: 0.25rem;
         align-items: center;
         justify-content: center;
         flex-direction: column;
-        color: rgba(255, 255, 255, 0.72);
         font-size: 0.68rem;
+      }
+      a {
+        color: rgba(255, 255, 255, 0.72);
+      }
+      .tabs-item-disabled {
+        color: rgba(255, 255, 255, 0.4);
+        opacity: 1;
       }
       &--selected {
         a {
