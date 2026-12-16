@@ -116,5 +116,15 @@
         text-decoration: none !important;
       }
     }
+    .tabs-item:not(.tabs-item--selected):not(.tabs-item--disabled):hover,
+    .tabs-item:not(.tabs-item--selected):not(.tabs-item--disabled):active,
+    .tabs-item:not(.tabs-item--selected):not(.tabs-item--disabled):focus-within {
+      background: $darkest;
+    }
+    .tabs-item:not(.tabs-item--selected) a:hover,
+    .tabs-item:not(.tabs-item--selected) a:focus-visible {
+      color: $white;
+      background: $darkest;
+    }
   }
 }
