@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-16",
+    "title": "Sentence builder",
+    "changes": [
+      "Added sentence-building practice with difficulty filters, hints, and answer checking.",
+      "Added drag-and-drop word tiles for building and reordering sentences."
+    ]
+  },
+  {
     "date": "2026-12-10",
     "title": "Added bookmarks",
     "changes": [

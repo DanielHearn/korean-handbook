@@ -69,6 +69,18 @@
                 <p class="link-description">{{ link.description }}</p>
               </div>
             </router-link>
+            <router-link to="/sentences" class="intro-link">
+              <span class="link-icon">
+                <i class="material-icons" aria-hidden="true">translate</i>
+              </span>
+              <div class="intro-link__copy">
+                <p class="link-main">
+                  Build sentences
+                  <i class="material-icons intro-link__arrow" aria-hidden="true">arrow_outward</i>
+                </p>
+                <p class="link-description">Arrange Korean words to match an English prompt.</p>
+              </div>
+            </router-link>
           </div>
         </section>
       </div>

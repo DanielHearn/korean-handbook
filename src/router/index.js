@@ -18,6 +18,17 @@ const routes = [
     },
   },
   {
+    name: 'sentence_builder',
+    path: '/sentences',
+    component: () =>
+      import(/* webpackChunkName: "sentences" */ '../views/SentenceBuilder/SentenceBuilder.vue'),
+    meta: {
+      title: () => {
+        return `Sentence Builder${titleEnd}`;
+      },
+    },
+  },
+  {
     name: 'bookmarks',
     path: '/bookmarks',
     props: { id: BOOKMARKS_CATEGORY_ID, content: 'info' },
