@@ -14,7 +14,6 @@
               <div class="TypingGame-timer">{{ timeString }}</div>
             </div>
             <div v-if="started" class="TypingGame-words-complete">
-              <span class="TypingGame-label">Progress</span>
               {{ wordsCompleted }} {{ wordsCompleted === 1 ? 'word' : 'words' }} completed
             </div>
           </div>
@@ -73,7 +72,6 @@
             <button class="button--primary" @click="reset()">Try Again</button>
           </div>
           <div v-if="!completed" class="TypingGame-input">
-            <span class="TypingGame-label">Type the Korean word</span>
             <TextInput :value="value" placeholder="Type here to start" @change="valueChange" />
           </div>
         </div>

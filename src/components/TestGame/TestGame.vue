@@ -14,7 +14,7 @@
             <div class="test-word">{{ word.e }}</div>
           </div>
           <div class="test-progress">
-            <span class="test-label">Korean spelling</span>
+            <span class="test-label">Korean Word</span>
             <ul class="test-characters">
               <li
                 v-for="(character, i) in word.k"

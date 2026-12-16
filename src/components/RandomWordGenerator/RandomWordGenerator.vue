@@ -13,6 +13,7 @@
               {{ word.k }}
             </p>
             <p v-else class="text">{{ word.e }}</p>
+            <BookmarkButton v-if="word.k" :word="word" />
           </div>
           <div class="random-flashcard random-flashcard--dark">
             <template v-if="showAnswer">
@@ -25,7 +26,6 @@
               <p class="text text--bold">Click for translation</p>
             </template>
           </div>
-          <BookmarkButton v-if="word.k" :word="word" />
         </div>
         <div v-else class="random-flashcards">
           <div class="random-flashcard random-flashcard--light">

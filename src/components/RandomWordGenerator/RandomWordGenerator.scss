@@ -27,7 +27,6 @@
     align-items: center;
     flex-direction: column;
     width: 100%;
-    gap: calc($spacing * 3);
   }
 
   &-options {
@@ -58,6 +57,7 @@
     align-items: center;
     justify-content: center;
     height: 120px;
+    position: relative;
     &:first-child {
       border-radius: $border-radius $border-radius 0 0;
     }
@@ -70,6 +70,11 @@
       font-weight: $regular-weight;
       border-top: 0;
       border-radius: 0 0 $border-radius $border-radius;
+    }
+    .bookmark-button {
+      position: absolute;
+      top: $spacing;
+      right: $spacing;
     }
   }
 

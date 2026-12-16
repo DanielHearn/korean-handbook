@@ -1,5 +1,11 @@
 @import './../../scss/variables.scss';
 
+@media (max-width: 600px) {
+  html {
+    font-size: 90%;
+  }
+}
+
 body {
   margin: 0;
   overflow-x: hidden;
