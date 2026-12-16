@@ -70,14 +70,6 @@
         "english": "It is unfortunately true."
       },
       {
-        "korean": "정말이에요?",
-        "english": "Are you sure?"
-      },
-      {
-        "korean": "확실합니까?",
-        "english": "Are you sure?"
-      },
-      {
         "korean": "일어났을 때 슬펐어.",
         "english": "When I woke up, I was sad."
       },
@@ -90,10 +82,6 @@
         "english": "I hate it when there are a lot of people."
       },
       {
-        "korean": "자야겠어요.",
-        "english": "I have to go to bed."
-      },
-      {
         "korean": "오늘은 더 이상 물어보지 않겠어요.",
         "english": "I won't ask you anything else today."
       },
@@ -104,22 +92,6 @@
       {
         "korean": "무엇이 문제입니까?",
         "english": "Where is the problem?"
-      },
-      {
-        "korean": "사랑해요.",
-        "english": "I love you."
-      },
-      {
-        "korean": "사랑합니다.",
-        "english": "I love you."
-      },
-      {
-        "korean": "축하합니다!",
-        "english": "Congratulations!"
-      },
-      {
-        "korean": "축하해!",
-        "english": "Congratulations!"
       },
       {
         "korean": "축하 합니다!",
@@ -250,10 +222,6 @@
         "english": "No way!"
       },
       {
-        "korean": "그럴리가!",
-        "english": "No way!"
-      },
-      {
         "korean": "나는 임신 4개월이다.",
         "english": "I am four months pregnant."
       },
@@ -278,10 +246,6 @@
         "english": "He's a good person."
       },
       {
-        "korean": "얼마에요?",
-        "english": "How much is it?"
-      },
-      {
         "korean": "상황은 우리가 생각했던 것보다 나쁘다.",
         "english": "The situation is worse than we believed."
       },
@@ -290,24 +254,12 @@
         "english": "I don't agree with him."
       },
       {
-        "korean": "뭐해?",
-        "english": "What are you doing?"
-      },
-      {
         "korean": "그것은 무엇입니까?",
         "english": "What is it?"
       },
       {
         "korean": "생일 축하해 Muiriel!",
         "english": "Happy birthday, Muiriel!"
-      },
-      {
-        "korean": "모르겠어요.",
-        "english": "I don't know."
-      },
-      {
-        "korean": "정말이에요?",
-        "english": "Really?"
       },
       {
         "korean": "무엇이 문제입니까?",
@@ -378,10 +330,6 @@
         "english": "How far is it from the airport to the hotel?"
       },
       {
-        "korean": "하늘은푸른이에요.",
-        "english": "The sky is blue."
-      },
-      {
         "korean": "부뚜막의 소금도 집어넣어야 짜다.",
         "english": "No pain, no gain."
       },
@@ -436,14 +384,6 @@
       {
         "korean": "반짝이는 것이 모두 금은 아니다.",
         "english": "All that glitters is not gold."
-      },
-      {
-        "korean": "아름다우시네요.",
-        "english": "You are beautiful."
-      },
-      {
-        "korean": "주의하세요.",
-        "english": "Take care."
       },
       {
         "korean": "한국은 떠오르고 있다.",
@@ -502,10 +442,6 @@
         "english": "Can I help you?"
       },
       {
-        "korean": "어떻세요?",
-        "english": "What's going on?"
-      },
-      {
         "korean": "무슨 일입니까?",
         "english": "What's going on?"
       },
@@ -558,10 +494,6 @@
         "english": "The lion is the king of the jungle."
       },
       {
-        "korean": "좋은꿈꿔.",
-        "english": "Sweet dreams!"
-      },
-      {
         "korean": "오늘을 즐겁게 보내셔요",
         "english": "Have a nice day."
       },
@@ -572,10 +504,6 @@
       {
         "korean": "소고기를 조금 더 굽는건 어때?",
         "english": "How about some more roast beef?"
-      },
-      {
-        "korean": "왜아닙니까?",
-        "english": "Why not?"
       },
       {
         "korean": "아직 저녁을 안 드셨나요?",
@@ -638,14 +566,6 @@
         "english": "How far is it from New York to London?"
       },
       {
-        "korean": "네?",
-        "english": "What?"
-      },
-      {
-        "korean": "뭐?",
-        "english": "What?"
-      },
-      {
         "korean": "그 제안은 매우 좋게 들린다.",
         "english": "That sounds like a fairly good proposal."
       },
@@ -670,10 +590,6 @@
         "english": "Every country has its own history."
       },
       {
-        "korean": "상관없어요.",
-        "english": "It doesn't matter."
-      },
-      {
         "korean": "어디에 가고 싶어해요?",
         "english": "Where do you want to go?"
       },
@@ -688,22 +604,6 @@
       {
         "korean": "너 어디 가고 싶니?",
         "english": "Where do you want to go?"
-      },
-      {
-        "korean": "미안해.",
-        "english": "I'm sorry."
-      },
-      {
-        "korean": "미안해요.",
-        "english": "I'm sorry."
-      },
-      {
-        "korean": "죄송합니다.",
-        "english": "I'm sorry."
-      },
-      {
-        "korean": "유감입니다.",
-        "english": "I'm sorry."
       },
       {
         "korean": "조심해서 운전 하세요.",
@@ -796,10 +696,6 @@
       {
         "korean": "그건 민감한 점이다.",
         "english": "That's a delicate point."
-      },
-      {
-        "korean": "그게뭐야?",
-        "english": "What is it?"
       },
       {
         "korean": "그 일은 내일까지 기다려도 돼?",
@@ -896,10 +792,6 @@
       {
         "korean": "금방 올께요.",
         "english": "I'll be right back."
-      },
-      {
-        "korean": "예약하셨나요?",
-        "english": "Do you have a reservation?"
       },
       {
         "korean": "메세지를 전해 드릴까요?",
@@ -1118,10 +1010,6 @@
         "english": "That child is full of mischief."
       },
       {
-        "korean": "바쁘세요?",
-        "english": "Are you busy?"
-      },
-      {
         "korean": "일본말 할 줄 아십니까?",
         "english": "Do you speak Japanese?"
       },
@@ -1206,14 +1094,6 @@
         "english": "Do you want a cup of coffee?"
       },
       {
-        "korean": "어서오세요.",
-        "english": "Welcome."
-      },
-      {
-        "korean": "환영합니다.",
-        "english": "Welcome."
-      },
-      {
         "korean": "너 없인 못 살아.",
         "english": "I can't live without you."
       },
@@ -1246,10 +1126,6 @@
         "english": "Blood will tell."
       },
       {
-        "korean": "힘내!",
-        "english": "Cheer up!"
-      },
-      {
         "korean": "지금처럼 좋은 때는 없다.",
         "english": "There is no time like the present."
       },
@@ -1263,10 +1139,6 @@
       },
       {
         "korean": "입을 조심해라.",
-        "english": "Watch your language."
-      },
-      {
-        "korean": "입조심해라.",
         "english": "Watch your language."
       },
       {
@@ -1284,10 +1156,6 @@
       {
         "korean": "가고 싶어.",
         "english": "I'd like to go."
-      },
-      {
-        "korean": "가자!",
-        "english": "Let's go!"
       },
       {
         "korean": "지금 바빠요.",
@@ -1480,10 +1348,6 @@
       {
         "korean": "나는 요코하마에 살고 있다.",
         "english": "I live in Yokohama."
-      },
-      {
-        "korean": "회사원입니다.",
-        "english": "I am an office worker."
       },
       {
         "korean": "나는 추운 날씨를 싫어한다.",
@@ -1682,10 +1546,6 @@
         "english": "He prayed God to bless me."
       },
       {
-        "korean": "다다익선.",
-        "english": "The more, the merrier."
-      },
-      {
         "korean": "인간은 이성이 있지만 동물은 없다.",
         "english": "Man has reason, animals do not."
       },
@@ -1732,10 +1592,6 @@
       {
         "korean": "졸업 후에 무엇을 할래?",
         "english": "What will you do after graduation?"
-      },
-      {
-        "korean": "다다익선.",
-        "english": "The more, the better."
       },
       {
         "korean": "많이 사람이 있었어.",
@@ -2090,10 +1946,6 @@
         "english": "She was jealous of her neighbor's good fortune."
       },
       {
-        "korean": "슬퍼.",
-        "english": "I'm sad."
-      },
-      {
         "korean": "슬퍼하지 마라.",
         "english": "Don't be sad."
       },
@@ -2148,10 +2000,6 @@
       {
         "korean": "나에게 사전이 있다.",
         "english": "I have a dictionary."
-      },
-      {
-        "korean": "나도.",
-        "english": "Me, too."
       },
       {
         "korean": "나도 같은 처지다.",
@@ -2270,10 +2118,6 @@
         "english": "See you later!"
       },
       {
-        "korean": "에취!",
-        "english": "Achoo!"
-      },
-      {
         "korean": "저이 채식주의 예요.",
         "english": "I am a vegetarian."
       },
@@ -2298,32 +2142,8 @@
         "english": "What is your blood type?"
       },
       {
-        "korean": "안녕하세요.",
-        "english": "Hello!"
-      },
-      {
-        "korean": "여보세요?",
-        "english": "Hello!"
-      },
-      {
-        "korean": "안녕!",
-        "english": "Hello!"
-      },
-      {
-        "korean": "완벽해!",
-        "english": "Perfect!"
-      },
-      {
         "korean": "기름 가격은 이번 주에 떨어졌다.",
         "english": "The price of oil is down this week."
-      },
-      {
-        "korean": "감사합니다!",
-        "english": "Thank you!"
-      },
-      {
-        "korean": "모르겠어.",
-        "english": "I don't understand."
       },
       {
         "korean": "이해가 안돼.",
@@ -2362,32 +2182,12 @@
         "english": "Don't be shy."
       },
       {
-        "korean": "안녕하세요.",
-        "english": "Good afternoon."
-      },
-      {
-        "korean": "안녕하세요.",
-        "english": "Good day!"
-      },
-      {
-        "korean": "안녕하세요.",
-        "english": "Good morning."
-      },
-      {
         "korean": "이것은 DVD이에요.",
         "english": "This is a DVD."
       },
       {
-        "korean": "안녕하세요세계",
-        "english": "Hello, world!"
-      },
-      {
         "korean": "안녕, 세계야!",
         "english": "Hello, world!"
-      },
-      {
-        "korean": "아시겠어요?",
-        "english": "Do you understand?"
       },
       {
         "korean": "언젠가 아이들은 다 둥지를 떠난다.",
@@ -2458,28 +2258,12 @@
         "english": "To err is human."
       },
       {
-        "korean": "당연하지.",
-        "english": "Of course."
-      },
-      {
-        "korean": "물론이죠.",
-        "english": "Of course."
-      },
-      {
-        "korean": "실례합니다.",
-        "english": "Excuse me."
-      },
-      {
         "korean": "다시 한번 해봐.",
         "english": "Try it once more."
       },
       {
         "korean": "너는 사람이야.",
         "english": "You're a person."
-      },
-      {
-        "korean": "농담이겠지요",
-        "english": "You're kidding!"
       },
       {
         "korean": "더필요한거 있으세요?",
@@ -2566,10 +2350,6 @@
         "english": "It's ten to nine."
       },
       {
-        "korean": "맛있어요!",
-        "english": "It's delicious!"
-      },
-      {
         "korean": "비가 와요.",
         "english": "It's raining."
       },
@@ -2634,10 +2414,6 @@
         "english": "Today is September 1st."
       },
       {
-        "korean": "기다리세요",
-        "english": "Wait for me!"
-      },
-      {
         "korean": "이게 무슨 뜻이에요?",
         "english": "What does this mean?"
       },
@@ -2684,26 +2460,6 @@
       {
         "korean": "내 방에서 전화가 있어.",
         "english": "There's a telephone in my room."
-      },
-      {
-        "korean": "아냐.",
-        "english": "No."
-      },
-      {
-        "korean": "아니요",
-        "english": "No."
-      },
-      {
-        "korean": "네.",
-        "english": "Yes."
-      },
-      {
-        "korean": "맞아요.",
-        "english": "Yes."
-      },
-      {
-        "korean": "네",
-        "english": "Yes."
       },
       {
         "korean": "사랑은 사랑을 사랑해요.",
@@ -2758,10 +2514,6 @@
         "english": "He loves singing."
       },
       {
-        "korean": "죽어!",
-        "english": "Screw you!"
-      },
-      {
         "korean": "당신은 의사입니까?",
         "english": "Are you a doctor?"
       },
@@ -2804,10 +2556,6 @@
       {
         "korean": "이 책은 내 것입니다.",
         "english": "This book is mine."
-      },
-      {
-        "korean": "안녕!",
-        "english": "Goodbye!"
       },
       {
         "korean": "안녕히 계세요!",
@@ -2970,10 +2718,6 @@
         "english": "It's very hot today."
       },
       {
-        "korean": "사랑받아라.",
-        "english": "Be loved."
-      },
-      {
         "korean": "그 사람 어디 있지?",
         "english": "Where is he?"
       },
@@ -3010,10 +2754,6 @@
         "english": "Shall we dance a bit?"
       },
       {
-        "korean": "공부해요.",
-        "english": "I study."
-      },
-      {
         "korean": "여자는 아름답습니다.",
         "english": "The woman is beautiful."
       },
@@ -3048,10 +2788,6 @@
       {
         "korean": "아버지는 좋은 사람입니다.",
         "english": "Father is a good person."
-      },
-      {
-        "korean": "먹을래요.",
-        "english": "I want to eat it."
       },
       {
         "korean": "그들은 그에게서 권위를 보았다.",
@@ -3128,10 +2864,6 @@
       {
         "korean": "호박은 녹색입니다.",
         "english": "Courgettes are green."
-      },
-      {
-        "korean": "꺼져.",
-        "english": "Get lost."
       },
       {
         "korean": "좋은 하루!",
@@ -3304,10 +3036,6 @@
       {
         "korean": "동물을 학대해서는 안 된다.",
         "english": "One must not abuse animals."
-      },
-      {
-        "korean": "고르셨습니까?",
-        "english": "Have you chosen?"
       },
       {
         "korean": "졸업 후에 무엇을 할래?",
@@ -3602,10 +3330,6 @@
         "english": "That cat is brown."
       },
       {
-        "korean": "괜찮으세요?",
-        "english": "Are you alright?"
-      },
-      {
         "korean": "이것은 말입니다.",
         "english": "This is a horse."
       },
@@ -3730,15 +3454,7 @@
         "english": "Let's cut Tom some slack."
       },
       {
-        "korean": "하지마!",
-        "english": "Stop it!"
-      },
-      {
         "korean": "그만 해!",
-        "english": "Stop it!"
-      },
-      {
-        "korean": "멈춰!",
         "english": "Stop it!"
       },
       {
@@ -3834,10 +3550,6 @@
         "english": "Who am I currently speaking to?"
       },
       {
-        "korean": "끝났읍니다.",
-        "english": "It's over."
-      },
-      {
         "korean": "나를 그렇게 대하지 마.",
         "english": "Don't treat me like that."
       },
@@ -3860,10 +3572,6 @@
       {
         "korean": "톰은 깜짝 놀랐다.",
         "english": "Tom was astonished."
-      },
-      {
-        "korean": "가!",
-        "english": "Go!"
       },
       {
         "korean": "이 시계가 고장났어요.",
@@ -4058,10 +3766,6 @@
         "english": "Don't lie. Be honest."
       },
       {
-        "korean": "우울해.",
-        "english": "I'm depressed."
-      },
-      {
         "korean": "언제쯤 올거야?",
         "english": "When will you come?"
       },
@@ -4080,10 +3784,6 @@
       {
         "korean": "이 문장은 괜찮은데.",
         "english": "This sentence is fine."
-      },
-      {
-        "korean": "진심이야?",
-        "english": "Seriously?"
       },
       {
         "korean": "톰도 안왔고, 제인도 안왔어.",
@@ -4296,14 +3996,6 @@
       {
         "korean": "곧 충분히 알게 될거야.",
         "english": "You will know soon enough."
-      },
-      {
-        "korean": "동감이야.",
-        "english": "I felt the same way."
-      },
-      {
-        "korean": "동감이에요.",
-        "english": "I felt the same way."
       },
       {
         "korean": "어떻게 도와드릴까요?",
@@ -4570,10 +4262,6 @@
         "english": "I'm from Greece."
       },
       {
-        "korean": "얼마에요?",
-        "english": "How much?"
-      },
-      {
         "korean": "얼마나 많이?",
         "english": "How much?"
       },
@@ -4684,14 +4372,6 @@
       {
         "korean": "무슨 일인지 얘기해 주세요.",
         "english": "Tell me what's going on."
-      },
-      {
-        "korean": "조심해!",
-        "english": "Be careful."
-      },
-      {
-        "korean": "유남생?",
-        "english": "You know what I'm saying?"
       },
       {
         "korean": "그는 최선을 다한다.",
@@ -4882,10 +4562,6 @@
         "english": "This restaurant is busier on Saturdays."
       },
       {
-        "korean": "누구?",
-        "english": "Who?"
-      },
-      {
         "korean": "의자는 문에서 멀리 떨어져있다.",
         "english": "The chair is far away from the door."
       },
@@ -4904,18 +4580,6 @@
       {
         "korean": "사랑은 아프다.",
         "english": "Love hurts."
-      },
-      {
-        "korean": "긴장돼요.",
-        "english": "I'm nervous."
-      },
-      {
-        "korean": "떨려요.",
-        "english": "I'm nervous."
-      },
-      {
-        "korean": "두렵습니다.",
-        "english": "I'm afraid."
       },
       {
         "korean": "거짓말 하지 마.",
@@ -5024,10 +4688,6 @@
       {
         "korean": "톰은 정직하다.",
         "english": "Tom is honest."
-      },
-      {
-        "korean": "충격이야.",
-        "english": "I'm shocked."
       },
       {
         "korean": "너 똑똑하다.",
@@ -5194,10 +4854,6 @@
         "english": "Don't lie to us."
       },
       {
-        "korean": "없다.",
-        "english": "There aren't any."
-      },
-      {
         "korean": "아무도 없읍니다",
         "english": "There's nobody here."
       },
@@ -5208,10 +4864,6 @@
       {
         "korean": "너 후회할거야.",
         "english": "You'll regret it."
-      },
-      {
-        "korean": "고생했어요",
-        "english": "You've worked hard."
       },
       {
         "korean": "그들은 3번 적중을 했다.",
@@ -5356,10 +5008,6 @@
       {
         "korean": "미안하지만, 모르겠어.",
         "english": "I'm sorry, but I don't understand."
-      },
-      {
-        "korean": "잘자.",
-        "english": "Good night."
       },
       {
         "korean": "널 사랑해!",
@@ -5622,10 +5270,6 @@
         "english": "Tom was too old."
       },
       {
-        "korean": "아파.",
-        "english": "It hurts."
-      },
-      {
         "korean": "Emily가 편지를 쓰고 있어요.",
         "english": "Emily is writing a letter."
       },
@@ -5672,18 +5316,6 @@
       {
         "korean": "정말 서운해.",
         "english": "I really feel hurt."
-      },
-      {
-        "korean": "고생했어요",
-        "english": "You worked hard."
-      },
-      {
-        "korean": "고생했어요",
-        "english": "You have worked hard."
-      },
-      {
-        "korean": "고생하셨어요.",
-        "english": "You worked hard."
       },
       {
         "korean": "아이에게 이치를 말해도 소용없다",
@@ -5810,18 +5442,6 @@
         "english": "You have very straight teeth."
       },
       {
-        "korean": "수상해요.",
-        "english": "It is suspicious."
-      },
-      {
-        "korean": "수상해요.",
-        "english": "It's suspicious."
-      },
-      {
-        "korean": "남남북녀.",
-        "english": "Southern men, Northern women."
-      },
-      {
         "korean": "어머, 부끄러워.",
         "english": "My goodness, how embarrassing."
       },
@@ -5892,10 +5512,6 @@
       {
         "korean": "너희 둘다 취했다.",
         "english": "You were both drunk."
-      },
-      {
-        "korean": "금연",
-        "english": "Smoking is prohibited."
       },
       {
         "korean": "그들은 기자회견 일정을 잡았다.",
@@ -6108,18 +5724,6 @@
       {
         "korean": "오늘은 너무 바빴어.",
         "english": "I was very busy today."
-      },
-      {
-        "korean": "뻥이야.",
-        "english": "Just joshing."
-      },
-      {
-        "korean": "뻥이야.",
-        "english": "Just kidding."
-      },
-      {
-        "korean": "뻥이야.",
-        "english": "Only joking."
       },
       {
         "korean": "삶의 경험은 중요한 지식체계이다.",
@@ -6360,14 +5964,6 @@
       {
         "korean": "세계 여성의 날을 축하합니다.",
         "english": "Happy International Women's Day!"
-      },
-      {
-        "korean": "입조심해라.",
-        "english": "Mind your language."
-      },
-      {
-        "korean": "말조심해라.",
-        "english": "Mind your language."
       },
       {
         "korean": "영국 영화가 미국 영화보다 낫다.",
@@ -6718,10 +6314,6 @@
         "english": "Do you need the phone?"
       },
       {
-        "korean": "옳습니다",
-        "english": "That is right."
-      },
-      {
         "korean": "무엇을 공부합니까?",
         "english": "What do you study?"
       },
@@ -6736,10 +6328,6 @@
       {
         "korean": "어느것이 백화점입니까?",
         "english": "Which one is the department store?"
-      },
-      {
-        "korean": "유남생?",
-        "english": "Do you know what I'm saying?"
       },
       {
         "korean": "바다에는 섬들이 있다.",
@@ -7010,10 +6598,6 @@
         "english": "Does my card work here?"
       },
       {
-        "korean": "가까운가요?",
-        "english": "Is it near here?"
-      },
-      {
         "korean": "오늘 집에 있겠습니까, 학교에 가겠습니까?",
         "english": "Will you stay at home or go to school today?"
       },
@@ -7258,10 +6842,6 @@
         "english": "Catch that person."
       },
       {
-        "korean": "안타까워요.",
-        "english": "It's a pity."
-      },
-      {
         "korean": "쓸 수 있어요?",
         "english": "Can you write?"
       },
@@ -7308,18 +6888,6 @@
       {
         "korean": "이 셔츠 얼마에요?",
         "english": "How much is the shirt?"
-      },
-      {
-        "korean": "먹을래요.",
-        "english": "I will eat it."
-      },
-      {
-        "korean": "마셨어요.",
-        "english": "I drank it."
-      },
-      {
-        "korean": "마실래요.",
-        "english": "I'll drink."
       },
       {
         "korean": "마시고 싶어요.",
@@ -7406,10 +6974,6 @@
         "english": "Please teach me how to play this game."
       },
       {
-        "korean": "아니오.",
-        "english": "No!"
-      },
-      {
         "korean": "그거 피야?",
         "english": "Is that blood?"
       },
@@ -7458,10 +7022,6 @@
         "english": "Wow, it's snow!"
       },
       {
-        "korean": "비와?",
-        "english": "It's raining?"
-      },
-      {
         "korean": "벌써 11시야.",
         "english": "It's already 11 o'clock."
       },
@@ -7486,10 +7046,6 @@
         "english": "Wish you good luck on the exam."
       },
       {
-        "korean": "징징대지마!",
-        "english": "Don't be a crybaby!"
-      },
-      {
         "korean": "늦어서 미안합니다.",
         "english": "Sorry, I'm late."
       },
@@ -7508,10 +7064,6 @@
       {
         "korean": "가게에 갔어요?",
         "english": "Did you go to the shop?"
-      },
-      {
-        "korean": "헌혈하세요.",
-        "english": "Donate blood."
       },
       {
         "korean": "무섭게 해서 미안해.",
@@ -7598,10 +7150,6 @@
         "english": "Language creates conscience."
       },
       {
-        "korean": "진정해!",
-        "english": "Chill out!"
-      },
-      {
         "korean": "좀 놀랐어요.",
         "english": "I'm kind of surprised."
       },
@@ -7682,10 +7230,6 @@
         "english": "Kate drinks lots of milk every day."
       },
       {
-        "korean": "7시입니다.",
-        "english": "It is 7 o'clock."
-      },
-      {
         "korean": "나는 양심의 가책을 느끼고 있다.",
         "english": "I have a guilty consciousness."
       },
@@ -7730,10 +7274,6 @@
         "english": "Is that real blood?"
       },
       {
-        "korean": "사랑받아라!",
-        "english": "Be loved!"
-      },
-      {
         "korean": "나는 말다툼하는 것을 싫어한다.",
         "english": "I hate to get into arguments."
       },
@@ -7752,10 +7292,6 @@
       {
         "korean": "세 사람이 약간 다쳤다.",
         "english": "Three people were slightly injured."
-      },
-      {
-        "korean": "평화.",
-        "english": "Peace."
       },
       {
         "korean": "나는 답장을 기다리고 있다.",
@@ -7838,10 +7374,6 @@
         "english": "I've heard this joke already."
       },
       {
-        "korean": "죽여!",
-        "english": "Kill!"
-      },
-      {
         "korean": "평양은 북한의 도시다.",
         "english": "Pyongyang is the capital of North Korea."
       },
@@ -7860,10 +7392,6 @@
       {
         "korean": "북한과 남한은 이웃이다.",
         "english": "North Korea and South Korea are neighbors."
-      },
-      {
-        "korean": "미남이시라구요",
-        "english": "I said you are handsome."
       },
       {
         "korean": "숙박 시설을 찾고 있습니다.",
@@ -8028,10 +7556,6 @@
       {
         "korean": "우리는 우리가 생각하는 것이다.",
         "english": "We are what we think we are."
-      },
-      {
-        "korean": "빌,날따라오면,형도떠다닐거야.",
-        "english": "Bill, if you'll come with me, you'll float, too."
       },
       {
         "korean": "아이들은 조용히 앉아 있었다.",
@@ -8524,10 +8048,6 @@
       {
         "korean": "저랑 데이트하실래요?",
         "english": "Would you like to go on a date with me?"
-      },
-      {
-        "korean": "전화할게요.",
-        "english": "I will call you."
       },
       {
         "korean": "톰은 응접실에 있어.",
@@ -10370,10 +9890,6 @@
         "english": "How's your headache?"
       },
       {
-        "korean": "사과할게.",
-        "english": "Apologize."
-      },
-      {
         "korean": "지리는 전화를 충전했습니다.",
         "english": "Ziri charged his phone."
       },
@@ -10686,14 +10202,6 @@
         "english": "Did you ever see a whale?"
       },
       {
-        "korean": "알겠습니다.",
-        "english": "All right."
-      },
-      {
-        "korean": "알아요.",
-        "english": "All right."
-      },
-      {
         "korean": "잘 다녀 오십시오!",
         "english": "Have a good trip!"
       },
@@ -10862,10 +10370,6 @@
         "english": "He's having today off."
       },
       {
-        "korean": "뭐!",
-        "english": "What!"
-      },
-      {
         "korean": "오전 9시부터 오후 6시까지 일해요.",
         "english": "I work from nine to six."
       },
@@ -10924,10 +10428,6 @@
       {
         "korean": "아이스크림 주세요.",
         "english": "An ice cream, please."
-      },
-      {
-        "korean": "메리입니다.",
-        "english": "I am Mary."
       },
       {
         "korean": "알래스카에 살아요.",
@@ -11190,18 +10690,6 @@
         "english": "I will go if the rain stops."
       },
       {
-        "korean": "당장!",
-        "english": "Now!"
-      },
-      {
-        "korean": "지금!",
-        "english": "Now!"
-      },
-      {
-        "korean": "귀여워!",
-        "english": "Cute!"
-      },
-      {
         "korean": "힘든 삶이었던 것이 틀림없다.",
         "english": "It had surely been a hard life."
       },
@@ -11226,10 +10714,6 @@
         "english": "I am Chinese and I love China."
       },
       {
-        "korean": "제발...",
-        "english": "Please..."
-      },
-      {
         "korean": "톰은 약을 바로 복용했다.",
         "english": "Tom took the medicine right away."
       },
@@ -11240,10 +10724,6 @@
       {
         "korean": "우리 어디가서 뭐 좀 먹자.",
         "english": "Why don't we go grab a bite somewhere?"
-      },
-      {
-        "korean": "할렐루야",
-        "english": "Hallelujah."
       },
       {
         "korean": "오는 사와 육 사이의 숫자이다.",
@@ -11292,14 +10772,6 @@
       {
         "korean": "쉬운 문장부터 시작해.",
         "english": "Start with the easy sentences."
-      },
-      {
-        "korean": "번역하다.",
-        "english": "Translate."
-      },
-      {
-        "korean": "번역해",
-        "english": "Translate."
       },
       {
         "korean": "초봄의 꽃들은 정말 아름다워요.",
@@ -11554,14 +11026,6 @@
         "english": "I can speak Russian."
       },
       {
-        "korean": "알았어?",
-        "english": "OK?"
-      },
-      {
-        "korean": "좋아요?",
-        "english": "OK?"
-      },
-      {
         "korean": "제발 가지 마!",
         "english": "Please don't go!"
       },
@@ -11750,10 +11214,6 @@
         "english": "Ukraine is a sovereign country."
       },
       {
-        "korean": "론이잖아!",
-        "english": "It's Ron!"
-      },
-      {
         "korean": "한글 배우는 게 어렵지 않습니까?",
         "english": "Isn't learning Hangul difficult?"
       },
@@ -11924,10 +11384,6 @@
       {
         "korean": "실수하는 걸 조금 두려워해요.",
         "english": "I'm a little afraid of making mistakes."
-      },
-      {
-        "korean": "가져왔어.",
-        "english": "I brought it."
       },
       {
         "korean": "10분 전에 일어났습니다.",

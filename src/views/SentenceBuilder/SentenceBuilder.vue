@@ -40,9 +40,6 @@
 
           <div class="sentence-builder__answer">
             <p class="sentence-builder__section-label">Your Korean sentence</p>
-            <p class="sentence-builder__drag-instructions">
-              Drag words here and drag them to reorder, or use the word buttons.
-            </p>
             <div
               class="sentence-builder__word-list"
               :class="{ 'sentence-builder__word-list--drop-target': isAnswerDropTarget }"
@@ -98,9 +95,6 @@
             </div>
           </div>
 
-          <p v-if="showHint" class="sentence-builder__hint" lang="ko">
-            Hint: the first word is <strong>{{ hintWord }}</strong>
-          </p>
           <p v-if="showAnswer" class="sentence-builder__reveal" lang="ko">
             Answer: {{ currentSentence.korean }}
           </p>
@@ -123,9 +117,6 @@
               @click="clearAnswer"
             >
               Clear
-            </button>
-            <button type="button" class="button--secondary" @click="showHint = !showHint">
-              {{ showHint ? 'Hide hint' : 'Hint' }}
             </button>
             <button type="button" class="button--secondary" @click="showAnswer = !showAnswer">
               {{ showAnswer ? 'Hide answer' : 'Show answer' }}

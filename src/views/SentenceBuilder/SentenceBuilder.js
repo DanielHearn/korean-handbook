@@ -36,7 +36,6 @@ export default {
       isAnswerDropTarget: false,
       dropTargetId: null,
       feedback: '',
-      showHint: false,
       showAnswer: false,
     };
   },
@@ -69,9 +68,6 @@ export default {
         .map((id) => this.tokens.find((token) => token.id === id))
         .filter(Boolean);
     },
-    hintWord() {
-      return this.currentSentence?.korean.split(/\s+/)[0] || '';
-    },
   },
   watch: {
     selectedDifficulty() {
@@ -103,7 +99,6 @@ export default {
         this.isAnswerDropTarget = false;
         this.dropTargetId = null;
         this.feedback = '';
-        this.showHint = false;
         this.showAnswer = false;
         return;
       }
@@ -140,7 +135,6 @@ export default {
       this.isAnswerDropTarget = false;
       this.dropTargetId = null;
       this.feedback = '';
-      this.showHint = false;
       this.showAnswer = false;
     },
     addToken(id) {
