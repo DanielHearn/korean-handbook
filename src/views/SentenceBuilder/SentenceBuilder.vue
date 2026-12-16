@@ -1,5 +1,10 @@
 <template>
-  <div class="main sentence-builder-page">
+  <div
+    class="main sentence-builder-page"
+    @pointermove="movePointerDrag"
+    @pointerup="endPointerDrag"
+    @pointercancel="cancelPointerDrag"
+  >
     <CategoryNavigation content="info" />
     <MainPanel>
       <router-link to="/" class="sentence-builder__back">
@@ -56,11 +61,13 @@
                 :key="`placed-${token.id}`"
                 type="button"
                 class="sentence-builder__word sentence-builder__word--placed"
+                :data-token-id="token.id"
                 :class="{ 'sentence-builder__word--drop-target': dropTargetId === token.id }"
                 :aria-label="`Remove ${token.text}`"
                 draggable="true"
                 lang="ko"
-                @click="removeToken(token.id)"
+                @click="handleTokenClick($event, token.id, true)"
+                @pointerdown="startPointerDrag($event, token.id)"
                 @dragstart="startDrag($event, token.id)"
                 @dragend="clearDrag"
                 @dragover.prevent.stop="dropTargetId = token.id"
@@ -83,7 +90,8 @@
                 :aria-label="`Add ${token.text}`"
                 draggable="true"
                 lang="ko"
-                @click="addToken(token.id)"
+                @click="handleTokenClick($event, token.id, false)"
+                @pointerdown="startPointerDrag($event, token.id)"
                 @dragstart="startDrag($event, token.id)"
                 @dragend="clearDrag"
               >

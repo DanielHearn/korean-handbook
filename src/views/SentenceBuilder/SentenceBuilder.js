@@ -35,6 +35,8 @@ export default {
       draggedTokenId: null,
       isAnswerDropTarget: false,
       dropTargetId: null,
+      pointerDrag: null,
+      suppressNextClick: false,
       feedback: '',
       showAnswer: false,
     };
@@ -143,6 +145,88 @@ export default {
         this.feedback = '';
       }
     },
+    handleTokenClick(event, id, isPlaced) {
+      if (this.suppressNextClick && event.detail > 0) {
+        this.suppressNextClick = false;
+        return;
+      }
+
+      if (isPlaced) {
+        this.removeToken(id);
+      } else {
+        this.addToken(id);
+      }
+    },
+    startPointerDrag(event, id) {
+      if (event.pointerType !== 'touch') {
+        return;
+      }
+
+      this.pointerDrag = {
+        id,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        moved: false,
+      };
+      event.currentTarget.setPointerCapture(event.pointerId);
+    },
+    movePointerDrag(event) {
+      if (!this.pointerDrag || event.pointerId !== this.pointerDrag.pointerId) {
+        return;
+      }
+
+      const distance = Math.hypot(
+        event.clientX - this.pointerDrag.startX,
+        event.clientY - this.pointerDrag.startY
+      );
+      if (!this.pointerDrag.moved && distance < 8) {
+        return;
+      }
+
+      this.pointerDrag.moved = true;
+      event.preventDefault();
+
+      const target = document.elementFromPoint(event.clientX, event.clientY);
+      const answerList = target?.closest('.sentence-builder__answer .sentence-builder__word-list');
+      const targetWord = target?.closest('.sentence-builder__word--placed');
+      this.isAnswerDropTarget = Boolean(answerList);
+      this.dropTargetId = answerList && targetWord ? Number(targetWord.dataset.tokenId) : null;
+    },
+    endPointerDrag(event) {
+      if (!this.pointerDrag || event.pointerId !== this.pointerDrag.pointerId) {
+        return;
+      }
+
+      const { id, moved } = this.pointerDrag;
+      if (moved) {
+        const target = document.elementFromPoint(event.clientX, event.clientY);
+        const answerList = target?.closest(
+          '.sentence-builder__answer .sentence-builder__word-list'
+        );
+        const targetWord = target?.closest('.sentence-builder__word--placed');
+
+        if (answerList) {
+          if (targetWord) {
+            this.placeTokenBefore(id, Number(targetWord.dataset.tokenId));
+          } else {
+            this.placeTokenAtEnd(id);
+          }
+        }
+
+        this.suppressNextClick = true;
+        setTimeout(() => {
+          this.suppressNextClick = false;
+        }, 0);
+      }
+
+      this.cancelPointerDrag();
+    },
+    cancelPointerDrag() {
+      this.pointerDrag = null;
+      this.isAnswerDropTarget = false;
+      this.dropTargetId = null;
+    },
     startDrag(event, id) {
       this.draggedTokenId = id;
       event.dataTransfer.effectAllowed = 'move';
@@ -164,16 +248,27 @@ export default {
         return;
       }
 
+      this.placeTokenAtEnd(id);
+    },
+    dropOnPlaced(event, targetId) {
+      const id = this.getDraggedTokenId(event);
+
+      if (id === null || id === targetId) {
+        this.dropTargetId = null;
+        return;
+      }
+
+      this.placeTokenBefore(id, targetId);
+    },
+    placeTokenAtEnd(id) {
       const placed = this.placedTokenIds.filter((tokenId) => tokenId !== id);
       placed.push(id);
       this.placedTokenIds = placed;
       this.feedback = '';
       this.isAnswerDropTarget = false;
     },
-    dropOnPlaced(event, targetId) {
-      const id = this.getDraggedTokenId(event);
-
-      if (id === null || id === targetId) {
+    placeTokenBefore(id, targetId) {
+      if (id === targetId) {
         this.dropTargetId = null;
         return;
       }
