@@ -13,8 +13,8 @@
       </router-link>
 
       <HeaderPanel class="sentence-builder__header">
-        <h1>Build a Korean sentence</h1>
-        <p>Arrange the Korean words to match the English translation.</p>
+        <h1>{{ headingText }}</h1>
+        <p>{{ directionDescription }}</p>
         <button
           v-if="mobile && !categoryMenu"
           class="category-open"
@@ -29,6 +29,13 @@
       <section class="sentence-builder" aria-label="Sentence practice">
         <div class="sentence-builder__filters">
           <label>
+            <span>Practice direction</span>
+            <select v-model="direction">
+              <option value="english-to-korean">English to Korean</option>
+              <option value="korean-to-english">Korean to English</option>
+            </select>
+          </label>
+          <label>
             <span>Estimated difficulty</span>
             <select v-model="selectedDifficulty">
               <option value="all">Any difficulty</option>
@@ -40,11 +47,11 @@
         </div>
 
         <div v-if="currentSentence" class="sentence-builder__exercise">
-          <p class="sentence-builder__prompt-label">Translate this sentence</p>
-          <p class="sentence-builder__prompt">{{ currentSentence.english }}</p>
+          <p class="sentence-builder__prompt-label">{{ promptLabel }}</p>
+          <p class="sentence-builder__prompt">{{ promptSentence }}</p>
 
           <div class="sentence-builder__answer">
-            <p class="sentence-builder__section-label">Your Korean sentence</p>
+            <p class="sentence-builder__section-label">{{ answerLabel }}</p>
             <div
               class="sentence-builder__word-list"
               :class="{ 'sentence-builder__word-list--drop-target': isAnswerDropTarget }"
@@ -54,7 +61,7 @@
               @drop.prevent="dropOnAnswer"
             >
               <span v-if="!placedTokens.length" class="sentence-builder__placeholder">
-                Choose words below to build your answer.
+                {{ answerPlaceholder }}
               </span>
               <button
                 v-for="token in placedTokens"
@@ -65,7 +72,7 @@
                 :class="{ 'sentence-builder__word--drop-target': dropTargetId === token.id }"
                 :aria-label="`Remove ${token.text}`"
                 draggable="true"
-                lang="ko"
+                :lang="answerLanguage"
                 @click="handleTokenClick($event, token.id, true)"
                 @pointerdown="startPointerDrag($event, token.id)"
                 @dragstart="startDrag($event, token.id)"
@@ -80,7 +87,7 @@
           </div>
 
           <div class="sentence-builder__choices">
-            <p class="sentence-builder__section-label">Available words</p>
+            <p class="sentence-builder__section-label">{{ availableWordsLabel }}</p>
             <div class="sentence-builder__word-list">
               <button
                 v-for="token in availableTokens"
@@ -89,7 +96,7 @@
                 class="sentence-builder__word"
                 :aria-label="`Add ${token.text}`"
                 draggable="true"
-                lang="ko"
+                :lang="answerLanguage"
                 @click="handleTokenClick($event, token.id, false)"
                 @pointerdown="startPointerDrag($event, token.id)"
                 @dragstart="startDrag($event, token.id)"
@@ -103,8 +110,8 @@
             </div>
           </div>
 
-          <p v-if="showAnswer" class="sentence-builder__reveal" lang="ko">
-            Answer: {{ currentSentence.korean }}
+          <p v-if="showAnswer" class="sentence-builder__reveal" :lang="answerLanguage">
+            Answer: {{ answerSentence }}
           </p>
           <p class="sentence-builder__feedback" aria-live="polite">{{ feedback }}</p>
 

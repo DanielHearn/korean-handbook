@@ -28,6 +28,7 @@ export default {
   data() {
     return {
       selectedDifficulty: 'beginner',
+      direction: 'english-to-korean',
       sentenceQueue: [],
       currentSentence: null,
       tokens: [],
@@ -62,6 +63,56 @@ export default {
           this.selectedDifficulty === 'all' || sentence.difficulty === this.selectedDifficulty
       );
     },
+    promptSentence() {
+      if (!this.currentSentence) {
+        return '';
+      }
+
+      return this.direction === 'english-to-korean'
+        ? this.currentSentence.english
+        : this.currentSentence.korean;
+    },
+    answerSentence() {
+      if (!this.currentSentence) {
+        return '';
+      }
+
+      return this.direction === 'english-to-korean'
+        ? this.currentSentence.korean
+        : this.currentSentence.english;
+    },
+    answerLanguage() {
+      return this.direction === 'english-to-korean' ? 'ko' : 'en';
+    },
+    headingText() {
+      return this.direction === 'english-to-korean'
+        ? 'Build a Korean sentence'
+        : 'Build an English sentence';
+    },
+    directionDescription() {
+      return this.direction === 'english-to-korean'
+        ? 'Arrange Korean words to match the English translation.'
+        : 'Arrange English words to match the Korean sentence.';
+    },
+    promptLabel() {
+      return this.direction === 'english-to-korean'
+        ? 'Translate this sentence'
+        : 'Translate this Korean sentence';
+    },
+    answerLabel() {
+      return this.direction === 'english-to-korean'
+        ? 'Your Korean sentence'
+        : 'Your English sentence';
+    },
+    wordLanguageName() {
+      return this.answerLanguage === 'ko' ? 'Korean' : 'English';
+    },
+    answerPlaceholder() {
+      return `Choose ${this.wordLanguageName} words below to build your answer.`;
+    },
+    availableWordsLabel() {
+      return `Available ${this.wordLanguageName} words`;
+    },
     availableTokens() {
       return this.tokens.filter((token) => !this.placedTokenIds.includes(token.id));
     },
@@ -73,6 +124,9 @@ export default {
   },
   watch: {
     selectedDifficulty() {
+      this.startSet();
+    },
+    direction() {
       this.startSet();
     },
   },
@@ -117,8 +171,12 @@ export default {
       }
 
       this.currentSentence = this.sentenceQueue.shift();
+      const answerSentence =
+        this.direction === 'english-to-korean'
+          ? this.currentSentence.korean
+          : this.currentSentence.english;
       this.tokens = shuffle(
-        this.currentSentence.korean.split(/\s+/).map((text, index) => ({
+        answerSentence.split(/\s+/).map((text, index) => ({
           id: index,
           text,
         }))
@@ -126,8 +184,7 @@ export default {
 
       if (
         this.tokens.length > 1 &&
-        this.tokens.map((token) => token.text).join(' ') ===
-          this.currentSentence.korean.split(/\s+/).join(' ')
+        this.tokens.map((token) => token.text).join(' ') === answerSentence.split(/\s+/).join(' ')
       ) {
         this.tokens.push(this.tokens.shift());
       }
@@ -310,8 +367,10 @@ export default {
 
       const answer = this.placedTokens.map((token) => token.text).join(' ');
       this.feedback =
-        normalizeSentence(answer) === normalizeSentence(this.currentSentence.korean)
-          ? 'Correct! 잘했어요.'
+        normalizeSentence(answer) === normalizeSentence(this.answerSentence)
+          ? this.answerLanguage === 'ko'
+            ? 'Correct! 잘했어요.'
+            : 'Correct!'
           : 'Not quite. Try rearranging the words.';
     },
   },
