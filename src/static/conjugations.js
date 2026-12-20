@@ -147,8 +147,6 @@ export const CONJUGATION_VERBS = [
     english: 'to fight',
     forms: { present: '싸워요', past: '싸웠어요', future: '싸울 거예요' },
   },
-
-  // Sound-change verbs: please verify these against a dictionary before release.
   {
     dictionary: '끓이다',
     english: 'to boil',
