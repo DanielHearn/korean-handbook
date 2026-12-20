@@ -168,7 +168,7 @@ export const Categories = {
       { e: 'To enter', k: '들어오다' },
       { e: 'To exercise', k: '운동하다' },
       { e: 'To exit', k: '나가다' },
-      { e: 'To flight', k: '싸우다' },
+      { e: 'To fight', k: '싸우다' },
     ],
   },
   continents: {
