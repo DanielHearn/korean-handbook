@@ -1,0 +1,182 @@
+@import './../../scss/variables.scss';
+
+.conjugation-trainer-page {
+  overflow: hidden;
+  .main-panel {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: $spacing * 2.5;
+    overflow-y: auto;
+  }
+}
+
+.conjugation-trainer__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: $spacing;
+  color: $dark-grey;
+  font-size: 0.9rem;
+  font-weight: $medium-weight;
+  text-decoration: none;
+  &:hover,
+  &:focus-visible {
+    color: $accent-dark;
+    text-decoration: underline;
+  }
+}
+
+.conjugation-trainer__header {
+  margin-bottom: $spacing;
+  h1 {
+    color: $darkest;
+  }
+  p {
+    margin: 0.4rem 0 0;
+    color: $dark-grey;
+    line-height: 1.5;
+  }
+}
+
+.conjugation-trainer {
+  width: 100%;
+  padding: $spacing * 1.5;
+  border: 1px solid $off-whiter;
+  border-radius: 0.85rem;
+  background: $white;
+  box-shadow: 0 0.5rem 1.5rem rgba(16, 40, 63, 0.04);
+}
+
+.conjugation-trainer__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $spacing;
+  margin-bottom: $spacing * 1.5;
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    color: $dark-grey;
+    font-size: 0.85rem;
+    font-weight: $medium-weight;
+  }
+  select {
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid $off-whiter;
+    border-radius: 0.55rem;
+    background: $white;
+    color: $darkest;
+    font: inherit;
+    &:focus-visible {
+      border-color: $green;
+      outline: 2px solid rgba(70, 170, 154, 0.2);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.conjugation-trainer__exercise {
+  padding-top: $spacing;
+  border-top: 1px solid $off-whiter;
+}
+
+.conjugation-trainer__label {
+  margin: 0 0 0.45rem;
+  color: $dark-grey;
+  font-size: 0.85rem;
+  font-weight: $medium-weight;
+}
+
+.conjugation-trainer__verb {
+  margin: 0;
+  color: $darkest;
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.conjugation-trainer__meaning {
+  margin: 0.25rem 0 $spacing * 1.5;
+  color: $dark-grey;
+  font-size: 1rem;
+}
+
+.conjugation-trainer__input {
+  margin-bottom: $spacing * 0.75;
+  input {
+    width: 100%;
+    font-size: 1.15rem;
+  }
+}
+
+.conjugation-trainer__feedback {
+  min-height: 1.5rem;
+  margin: 0.5rem 0;
+  color: $green;
+  font-weight: $medium-weight;
+}
+
+.conjugation-trainer__reveal {
+  margin: 0.5rem 0;
+  color: $darker;
+  font-size: 1.1rem;
+  font-weight: $medium-weight;
+}
+
+.conjugation-trainer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: $spacing;
+  button {
+    min-height: 2.6rem;
+    font-size: 0.9rem;
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+  }
+}
+
+.conjugation-trainer__next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  background: $darker;
+  font-weight: $medium-weight;
+  &:hover,
+  &:focus-visible {
+    background: $darkest-grey;
+  }
+}
+
+.conjugation-trainer__empty {
+  margin: 0;
+  padding: $spacing 0;
+  color: $dark-grey;
+}
+
+@media (max-width: 600px) {
+  .conjugation-trainer-page .main-panel {
+    padding: $spacing;
+  }
+
+  .conjugation-trainer {
+    padding: $spacing;
+    border-radius: 0.7rem;
+  }
+
+  .conjugation-trainer__actions button {
+    flex: 1 1 auto;
+  }
+
+  .conjugation-trainer__next {
+    margin-left: 0;
+  }
+}

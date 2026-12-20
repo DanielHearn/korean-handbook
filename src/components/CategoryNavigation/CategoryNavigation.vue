@@ -39,6 +39,14 @@
               <i class="material-icons" aria-hidden="true">translate</i>
               <span>Sentence Builder</span>
             </router-link>
+            <router-link
+              to="/conjugations"
+              class="category-navigation__tool"
+              :class="{ active: isConjugationTrainer }"
+            >
+              <i class="material-icons" aria-hidden="true">edit_note</i>
+              <span>Conjugate Verbs</span>
+            </router-link>
           </div>
         </div>
       </template>
@@ -85,6 +93,14 @@
           >
             <i class="material-icons" aria-hidden="true">translate</i>
             <span>Sentence Builder</span>
+          </router-link>
+          <router-link
+            to="/conjugations"
+            class="category-navigation__tool"
+            :class="{ active: isConjugationTrainer }"
+          >
+            <i class="material-icons" aria-hidden="true">edit_note</i>
+            <span>Conjugate Verbs</span>
           </router-link>
         </div>
       </div>

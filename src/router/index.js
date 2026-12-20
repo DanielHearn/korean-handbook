@@ -29,6 +29,19 @@ const routes = [
     },
   },
   {
+    name: 'conjugation_trainer',
+    path: '/conjugations',
+    component: () =>
+      import(
+        /* webpackChunkName: "conjugation" */ '../views/ConjugationTrainer/ConjugationTrainer.vue'
+      ),
+    meta: {
+      title: () => {
+        return `Conjugation Trainer${titleEnd}`;
+      },
+    },
+  },
+  {
     name: 'bookmarks',
     path: '/bookmarks',
     props: { id: BOOKMARKS_CATEGORY_ID, content: 'info' },

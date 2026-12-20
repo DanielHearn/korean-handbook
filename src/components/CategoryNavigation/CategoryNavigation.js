@@ -68,6 +68,9 @@ export default {
     isSentenceBuilder() {
       return this.$route.path === '/sentences';
     },
+    isConjugationTrainer() {
+      return this.$route.path === '/conjugations';
+    },
   },
   watch: {
     $route() {
