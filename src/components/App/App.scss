@@ -802,9 +802,11 @@ button {
   border-radius: 0.65rem;
   background: rgba(242, 100, 87, 0.1);
   color: $accent;
+  text-decoration: none;
   &:hover,
   &:focus-visible {
     background: rgba(242, 100, 87, 0.18);
+    text-decoration: none;
   }
 }
 
