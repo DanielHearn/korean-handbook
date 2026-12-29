@@ -101,7 +101,6 @@
         <UpdateChangelog />
       </footer>
     </main-panel>
-    <NavigationTabs v-if="mobile && tabs" :items="tabs" selected="home" />
   </div>
 </template>
 
