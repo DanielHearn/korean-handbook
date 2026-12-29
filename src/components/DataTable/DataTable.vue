@@ -8,6 +8,7 @@
         <p v-for="column in columns" :key="column.id" class="text" :data-slug="column.id">
           {{ column.name }}
         </p>
+        <p class="text" data-slug="progress">Progress</p>
       </li>
     </ul>
     <ul class="grid">
@@ -36,6 +37,9 @@
             </button>
           </span>
           <template v-else>{{ word[column.id] }}</template>
+        </p>
+        <p class="text" data-slug="progress">
+          <WordStatus :item-key="wordKey(word)" />
         </p>
       </li>
     </ul>

@@ -118,6 +118,10 @@
   p[data-slug='n'] {
     display: none;
   }
+  // Each status is self-explanatory, so the wrapped heading is not needed.
+  .grid-header p[data-slug='progress'] {
+    display: none;
+  }
   .table {
     border-radius: 0;
   }

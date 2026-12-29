@@ -1,11 +1,14 @@
 import SearchInput from '../SearchInput/SearchInput.vue';
 import { mapState, mapActions } from 'pinia';
 import { useBookmarksStore } from '@/stores/bookmarks';
+import { wordKey } from '@/progress/keys';
+import WordStatus from '../WordStatus/WordStatus.vue';
 
 export default {
   name: 'DataTable',
   components: {
     SearchInput,
+    WordStatus,
   },
   props: {
     columns: {
@@ -47,6 +50,7 @@ export default {
   },
   methods: {
     ...mapActions(useBookmarksStore, ['toggleBookmark']),
+    wordKey,
     bookmarkLabel: function (word) {
       return this.isBookmarked(word) ? `Remove ${word.k} from bookmarks` : `Bookmark ${word.k}`;
     },

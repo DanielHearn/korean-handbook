@@ -1,0 +1,285 @@
+@import './../../scss/variables.scss';
+
+$node: 3.5rem;
+
+.journey {
+  width: 100%;
+  margin: 0 0 $spacing;
+  padding: $spacing * 1.5;
+  border: 1px solid $off-whiter;
+  border-radius: 0.85rem;
+  background: $white;
+  h2,
+  h3 {
+    margin: 0;
+    color: $darkest;
+  }
+  h2 {
+    font-size: $m-size;
+  }
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    text-decoration: none;
+  }
+}
+
+.journey__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $spacing;
+  margin-bottom: $spacing;
+}
+
+.journey__count,
+.journey__stage-status,
+.journey__goal-count,
+.journey__description,
+.journey__help {
+  color: $dark-grey;
+  font-size: 0.85rem;
+}
+
+.journey__finished {
+  color: $darkest;
+  font-weight: $medium-weight;
+}
+
+.journey__stage {
+  position: relative;
+  padding-bottom: $spacing;
+  // The line joining one stage to the next.
+  &:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: $node;
+    bottom: 0;
+    left: calc(#{$node * 0.5} - 2px);
+    width: 4px;
+    border-radius: 2px;
+    background: $off-whiter;
+  }
+  &--complete:not(:last-child)::before {
+    background: $green;
+  }
+}
+
+.journey .journey__stage-toggle {
+  display: flex;
+  width: 100%;
+  min-height: $node;
+  align-items: center;
+  gap: $spacing;
+  padding: 0;
+  background: transparent;
+  color: $darkest;
+  text-align: left;
+  &:hover {
+    background: transparent;
+    .journey__stage-title {
+      color: $accent-dark;
+    }
+  }
+  &:focus-visible {
+    outline: 2px solid $green;
+    outline-offset: 3px;
+  }
+}
+
+// A ring that fills as the stage is completed.
+.journey__node {
+  display: grid;
+  width: $node;
+  height: $node;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient($accent var(--progress), $off-whiter 0);
+  .journey__stage--complete & {
+    background: $green;
+  }
+}
+
+.journey__node-face {
+  display: grid;
+  width: $node - 0.6rem;
+  height: $node - 0.6rem;
+  place-items: center;
+  border-radius: 50%;
+  background: $white;
+  color: $dark-grey;
+  .journey__stage--current & {
+    background: $accent;
+    color: $white;
+  }
+  .journey__stage--complete & {
+    background: $green;
+    color: $white;
+  }
+}
+
+.journey__stage-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.journey__stage-title {
+  font-size: $s-size;
+  font-weight: $bold-weight;
+}
+
+.journey__stage-status {
+  font-weight: $regular-weight;
+  .journey__stage--current & {
+    color: $accent-dark;
+    font-weight: $bold-weight;
+  }
+}
+
+.journey__chevron {
+  color: $dark-grey;
+}
+
+.journey__body {
+  margin-left: $node + $spacing;
+  padding-top: 0.25rem;
+}
+
+.journey__description {
+  margin: 0 0 $spacing;
+}
+
+.journey__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: $spacing;
+}
+
+.journey .journey__continue,
+.journey .journey__test {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid transparent;
+  border-radius: 0.65rem;
+  font-weight: $bold-weight;
+}
+
+.journey .journey__continue {
+  background: $accent;
+  color: $white;
+  &:hover,
+  &:focus-visible {
+    background: $accent-dark;
+  }
+}
+
+// Outlined, so that learning first stays the obvious choice.
+.journey .journey__test {
+  border-color: $off-whiter;
+  color: $darker;
+  &:hover,
+  &:focus-visible {
+    border-color: $accent;
+    color: $accent-dark;
+  }
+}
+
+.journey .journey__goals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.journey__goal {
+  padding: 0.75rem;
+  border: 1px solid $off-whiter;
+  border-radius: 0.65rem;
+}
+
+.journey__goal-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem $spacing;
+  margin-bottom: 0.5rem;
+}
+
+.journey .journey__goal-link {
+  color: $darkest;
+  font-weight: $bold-weight;
+  &:hover,
+  &:focus-visible {
+    color: $accent-dark;
+  }
+}
+
+.journey .journey__words-toggle {
+  min-height: 2rem;
+  padding: 0;
+  background: transparent;
+  color: $dark-grey;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  &:hover {
+    background: transparent;
+    color: $accent-dark;
+  }
+}
+
+.journey .journey__items {
+  display: grid;
+  max-height: 18rem;
+  overflow-y: auto;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    padding: 0.6rem;
+    border-radius: 0.55rem;
+    background: $off-white;
+    font-size: 0.85rem;
+  }
+}
+
+.journey__item-korean {
+  color: $darkest;
+  font-size: 1.1rem;
+  font-weight: $bold-weight;
+}
+
+.journey__help {
+  summary {
+    cursor: pointer;
+  }
+  p {
+    margin: 0.5rem 0 0;
+    line-height: 1.5;
+  }
+}
+
+#app.mobile .journey {
+  padding: $spacing;
+  // Use the full width under each stage on narrow screens.
+  .journey__body {
+    position: relative;
+    margin-left: 0;
+    padding-top: 0.75rem;
+    background: $white;
+  }
+}

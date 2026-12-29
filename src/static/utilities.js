@@ -1,5 +1,5 @@
 export const getRandomIndexFromArray = function (array) {
-  return Math.floor(Math.random() * (array.length - 1));
+  return Math.floor(Math.random() * array.length);
 };
 
 export const capitalizeWords = function (string) {

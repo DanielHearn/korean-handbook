@@ -1,5 +1,7 @@
 import { mapActions, mapState } from 'pinia';
 import { useMobileStore } from '@/stores/mobile';
+import { useProgressStore } from '@/stores/progress';
+import { conjugationKey } from '@/progress/keys';
 import MainPanel from '../../components/MainPanel/MainPanel.vue';
 import HeaderPanel from '../../components/HeaderPanel/HeaderPanel.vue';
 import CategoryNavigation from '../../components/CategoryNavigation/CategoryNavigation.vue';
@@ -68,6 +70,11 @@ export default {
   },
   methods: {
     ...mapActions(useMobileStore, ['setCategoryMenu']),
+    ...mapActions(useProgressStore, ['record']),
+    recordResult(result) {
+      const key = conjugationKey(this.current.verb, this.current.tense);
+      this.record('conjugation', key, result);
+    },
     openCategoryMenu() {
       this.setCategoryMenu(true);
     },
@@ -115,8 +122,10 @@ export default {
 
       if (normalizeAnswer(this.answer) === normalizeAnswer(this.correctAnswer)) {
         this.feedback = 'Correct!';
+        this.recordResult('correct');
       } else {
         this.feedback = 'Not quite. Check the ending, then go to the next verb.';
+        this.recordResult('wrong');
       }
     },
     revealAnswer() {
@@ -128,6 +137,7 @@ export default {
       this.locked = true;
       this.revealed = true;
       this.feedback = 'Here is the answer.';
+      this.recordResult('wrong');
     },
   },
 };

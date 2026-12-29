@@ -42,6 +42,17 @@ const routes = [
     },
   },
   {
+    name: 'progress',
+    path: '/progress',
+    component: () =>
+      import(/* webpackChunkName: "progress" */ '../views/ProgressPage/ProgressPage.vue'),
+    meta: {
+      title: () => {
+        return `Your Journey${titleEnd}`;
+      },
+    },
+  },
+  {
     name: 'bookmarks',
     path: '/bookmarks',
     props: { id: BOOKMARKS_CATEGORY_ID, content: 'info' },

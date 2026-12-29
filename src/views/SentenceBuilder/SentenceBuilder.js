@@ -1,6 +1,8 @@
 import sentencesByDifficulty from '../../../data/sentences.json';
 import { mapActions, mapState } from 'pinia';
 import { useMobileStore } from '@/stores/mobile';
+import { useProgressStore } from '@/stores/progress';
+import { sentenceKey } from '@/progress/keys';
 import MainPanel from '../../components/MainPanel/MainPanel.vue';
 import HeaderPanel from '../../components/HeaderPanel/HeaderPanel.vue';
 import CategoryNavigation from '../../components/CategoryNavigation/CategoryNavigation.vue';
@@ -40,6 +42,9 @@ export default {
       suppressNextClick: false,
       feedback: '',
       showAnswer: false,
+      // What has already been recorded for the sentence on screen.
+      recorded: { correct: false, wrong: false },
+      answerSeen: false,
     };
   },
   computed: {
@@ -123,6 +128,11 @@ export default {
     },
   },
   watch: {
+    showAnswer(visible) {
+      if (visible) {
+        this.answerSeen = true;
+      }
+    },
     selectedDifficulty() {
       this.startSet();
     },
@@ -135,6 +145,15 @@ export default {
   },
   methods: {
     ...mapActions(useMobileStore, ['setCategoryMenu']),
+    ...mapActions(useProgressStore, ['record']),
+    recordResult(result) {
+      // Each result counts once per sentence, and copying a revealed answer does not count.
+      if (this.recorded[result] || (result === 'correct' && this.answerSeen)) {
+        return;
+      }
+      this.recorded[result] = true;
+      this.record('sentences', sentenceKey(this.currentSentence), result);
+    },
     openCategoryMenu() {
       this.setCategoryMenu(true);
     },
@@ -171,6 +190,8 @@ export default {
       }
 
       this.currentSentence = this.sentenceQueue.shift();
+      this.recorded = { correct: false, wrong: false };
+      this.answerSeen = false;
       const answerSentence =
         this.direction === 'english-to-korean'
           ? this.currentSentence.korean
@@ -366,12 +387,13 @@ export default {
       }
 
       const answer = this.placedTokens.map((token) => token.text).join(' ');
-      this.feedback =
-        normalizeSentence(answer) === normalizeSentence(this.answerSentence)
-          ? this.answerLanguage === 'ko'
-            ? 'Correct! 잘했어요.'
-            : 'Correct!'
-          : 'Not quite. Try rearranging the words.';
+      const isCorrect = normalizeSentence(answer) === normalizeSentence(this.answerSentence);
+      this.recordResult(isCorrect ? 'correct' : 'wrong');
+      this.feedback = isCorrect
+        ? this.answerLanguage === 'ko'
+          ? 'Correct! 잘했어요.'
+          : 'Correct!'
+        : 'Not quite. Try rearranging the words.';
     },
   },
 };

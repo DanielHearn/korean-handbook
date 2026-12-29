@@ -1,10 +1,15 @@
 import { getRandomIndexFromArray, shuffleArray } from '../../static/utilities.js';
 import { NUMBER_OF_WORDS } from './constants';
+import { mapActions } from 'pinia';
+import { useProgressStore } from '@/stores/progress';
+import { wordKey } from '@/progress/keys';
 import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
+import WordStatus from '../WordStatus/WordStatus.vue';
 
 export default {
   name: 'MatchGame',
   components: {
+    WordStatus,
     BookmarkButton,
   },
   props: {
@@ -42,14 +47,18 @@ export default {
             this.completed[selected.e] = true;
             this.selected = { e: null, k: null };
             const word = this.unsortedWords[selected.e];
+            this.record('match', wordKey(word), 'correct');
             this.completedWords = [
               {
                 ...word,
-                id: `${word.e}_${word.k}`,
+                listKey: `${word.e}_${word.k}`,
               },
             ].concat(this.completedWords);
           } else {
             this.setIncorrect(selected);
+            [selected.e, selected.k].forEach((id) => {
+              this.record('match', wordKey(this.unsortedWords[id]), 'wrong');
+            });
             this.selected = { e: null, k: null };
           }
         }
@@ -58,6 +67,8 @@ export default {
     },
   },
   methods: {
+    wordKey,
+    ...mapActions(useProgressStore, ['record']),
     generateWords: function () {
       const newWords = [];
       const newWordIndexes = [];

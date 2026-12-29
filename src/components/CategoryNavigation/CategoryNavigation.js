@@ -65,6 +65,9 @@ export default {
         link: `/content/${category.id}/${this.content}`,
       }));
     },
+    isProgress() {
+      return this.$route.path === '/progress';
+    },
     isSentenceBuilder() {
       return this.$route.path === '/sentences';
     },

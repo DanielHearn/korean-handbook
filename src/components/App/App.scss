@@ -152,7 +152,9 @@ body,
     color: $white;
     font-weight: $bold-weight;
     text-decoration: none;
-    transition: background $transition-slow, transform $transition-slow;
+    transition:
+      background $transition-slow,
+      transform $transition-slow;
     &:hover,
     &:focus-visible {
       background: $accent-dark;
@@ -243,6 +245,41 @@ body,
   .home-section--new {
     margin-bottom: $spacing * 2;
   }
+  .home-journey {
+    margin-bottom: $spacing * 2;
+  }
+  .home-journey__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.1rem;
+    border: 1px solid $off-whiter;
+    border-radius: 0.75rem;
+    background: $white;
+    color: $darkest;
+    text-decoration: none;
+    &:hover,
+    &:focus-visible {
+      border-color: rgba(70, 170, 154, 0.65);
+    }
+    &:focus-visible {
+      outline: 2px solid $green;
+      outline-offset: 3px;
+    }
+    progress {
+      width: 100%;
+      height: 0.5rem;
+      accent-color: $green;
+    }
+  }
+  .home-journey__title {
+    font-size: 1.05rem;
+    font-weight: $bold-weight;
+  }
+  .home-journey__meta {
+    color: $dark-grey;
+    font-size: 0.88rem;
+  }
   .new-category-links {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -261,7 +298,9 @@ body,
     box-shadow: 0 0.3rem 1rem rgba(16, 40, 63, 0.04);
     color: $darkest;
     text-decoration: none;
-    transition: border-color $transition-slow, box-shadow $transition-slow,
+    transition:
+      border-color $transition-slow,
+      box-shadow $transition-slow,
       transform $transition-slow;
     &:hover,
     &:focus-visible {
@@ -351,7 +390,9 @@ body,
       box-shadow: 0 0.3rem 1rem rgba(16, 40, 63, 0.04);
       color: $darkest;
       text-decoration: none;
-      transition: border-color $transition-slow, box-shadow $transition-slow,
+      transition:
+        border-color $transition-slow,
+        box-shadow $transition-slow,
         transform $transition-slow;
       &:hover,
       &:focus-visible {
@@ -477,6 +518,11 @@ body,
   p:not(.heading) {
     margin-top: 0;
   }
+}
+
+.content-mastery {
+  max-width: 24rem;
+  margin-top: 0.5rem;
 }
 
 .page-content {
@@ -704,7 +750,9 @@ button {
         margin: 0.2rem 0;
         border-left: 3px solid transparent;
         border-radius: 0 0.65rem 0.65rem 0;
-        transition: background $transition-fast, border-color $transition-fast;
+        transition:
+          background $transition-fast,
+          border-color $transition-fast;
         a {
           display: flex;
           min-height: 2.8rem;

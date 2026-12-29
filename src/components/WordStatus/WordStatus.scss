@@ -1,0 +1,33 @@
+@import './../../scss/variables.scss';
+
+.word-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: $dark-grey;
+  font-size: 0.75rem;
+  font-weight: $medium-weight;
+  white-space: nowrap;
+  &--learned {
+    color: #2f7568;
+  }
+  &--mastered {
+    color: #2f7568;
+    font-weight: $bold-weight;
+  }
+}
+
+.word-status__steps {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.word-status__step {
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  &--filled {
+    background: currentColor;
+  }
+}

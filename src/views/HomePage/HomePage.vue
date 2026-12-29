@@ -24,6 +24,26 @@
         </div>
       </header-panel>
       <div class="page-content">
+        <section class="home-section home-journey" aria-labelledby="home-journey-heading">
+          <div class="home-section__heading">
+            <div>
+              <h2 id="home-journey-heading">Your journey</h2>
+            </div>
+          </div>
+          <router-link to="/progress" class="home-journey__card">
+            <span class="home-journey__title">
+              {{ currentStage ? `Current stage: ${currentStage.title}` : 'Pathway complete' }}
+            </span>
+            <progress
+              :value="currentStage ? currentStage.percent : 100"
+              max="100"
+              aria-label="Current stage progress"
+            ></progress>
+            <span class="home-journey__meta">
+              {{ unlockedCount }} of {{ achievements.length }} achievements unlocked
+            </span>
+          </router-link>
+        </section>
         <section class="home-section home-section--new" aria-labelledby="home-new-heading">
           <div class="home-section__heading">
             <div>

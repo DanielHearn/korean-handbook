@@ -1,0 +1,170 @@
+@import './../../scss/variables.scss';
+
+.progress-page {
+  overflow: hidden;
+  .main-panel {
+    padding: 0;
+    overflow-y: auto;
+    // Keep each block at its natural height so the panel scrolls.
+    > * {
+      flex-shrink: 0;
+    }
+  }
+}
+
+.progress__header {
+  margin-bottom: $spacing;
+  h1 {
+    color: $darkest;
+  }
+  p {
+    margin: 0.4rem 0 0;
+    color: $dark-grey;
+    line-height: 1.5;
+  }
+}
+
+.progress__warning {
+  width: 100%;
+  color: $red;
+  font-weight: $medium-weight;
+}
+
+.progress__summary,
+.progress__card {
+  width: 100%;
+  margin: 0 0 $spacing;
+}
+
+.progress__summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  div {
+    padding: $spacing;
+    border: 1px solid $off-whiter;
+    border-radius: 0.75rem;
+    background: $white;
+  }
+  dt {
+    color: $dark-grey;
+    font-size: 0.8rem;
+  }
+  dd {
+    margin: 0.25rem 0 0;
+    color: $darkest;
+    font-size: $l-size;
+    font-weight: $bold-weight;
+  }
+}
+
+.progress__card {
+  padding: $spacing * 1.5;
+  border: 1px solid $off-whiter;
+  border-radius: 0.85rem;
+  background: $white;
+  h2 {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 $spacing;
+    color: $darkest;
+    font-size: $m-size;
+  }
+  h3 {
+    margin: 0;
+    color: $darkest;
+    font-size: $s-size;
+  }
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    color: $darker;
+    font-weight: $medium-weight;
+    text-decoration: none;
+    &:hover,
+    &:focus-visible {
+      color: $accent-dark;
+    }
+  }
+}
+
+.progress__hint {
+  margin: -0.5rem 0 $spacing;
+  color: $dark-grey;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.progress__stage-status {
+  color: $dark-grey;
+  font-size: 0.85rem;
+  font-weight: $medium-weight;
+}
+
+.progress__categories {
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem $spacing;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+  }
+}
+
+.progress__categories .mastery-bar {
+  grid-column: 1 / -1;
+}
+
+.progress-page .progress__card .progress__categories,
+.progress-page .progress__card .progress__achievements {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.25rem $spacing * 1.5;
+}
+
+.progress-page .progress__card .progress__achievements {
+  gap: 0.75rem;
+}
+
+.progress__achievement {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid $off-whiter;
+  border-radius: 0.75rem;
+  color: $dark-grey;
+  p {
+    margin: 0.2rem 0 0;
+    font-size: 0.85rem;
+  }
+  &--unlocked {
+    border-color: $green;
+    > .material-icons {
+      color: $accent;
+    }
+  }
+}
+
+.progress__achievement-state {
+  font-weight: $bold-weight;
+}
+
+.progress__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.progress__message {
+  margin-bottom: 0;
+}
+
+#app.mobile .progress-page {
+  .main-panel {
+    padding: 0 $spacing $spacing;
+  }
+}

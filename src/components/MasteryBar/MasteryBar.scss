@@ -1,0 +1,54 @@
+@import './../../scss/variables.scss';
+
+.mastery-bar {
+  width: 100%;
+}
+
+.mastery-bar__track {
+  position: relative;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: $off-whiter;
+  span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+  }
+}
+
+.mastery-bar__learned {
+  background: #a9d9d0;
+}
+
+.mastery-bar__mastered {
+  background: #2f7568;
+}
+
+.mastery-bar .mastery-bar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0.3rem 0 0;
+  color: $dark-grey;
+  font-size: 0.75rem;
+  font-weight: $regular-weight;
+}
+
+.mastery-bar__key::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+}
+
+.mastery-bar__key--learned::before {
+  background: #a9d9d0;
+}
+
+.mastery-bar__key--mastered::before {
+  background: #2f7568;
+}

@@ -12,6 +12,7 @@
               <BookmarkButton :word="word" />
             </div>
             <div class="test-word">{{ word.e }}</div>
+            <WordStatus :item-key="wordKey(word)" />
           </div>
           <div class="test-progress">
             <span class="test-label">Korean Word</span>

@@ -1,11 +1,16 @@
 import { mapState, mapActions } from 'pinia';
 import { useMobileStore } from '@/stores/mobile';
+import { useProgressStore } from '@/stores/progress';
+import AchievementToast from '../AchievementToast/AchievementToast.vue';
 
 const mobileWidth = 850;
 
 export default {
   name: 'app',
   props: {},
+  components: {
+    AchievementToast,
+  },
   computed: {
     ...mapState(useMobileStore, ['mobile', 'mobileMenu']),
   },
@@ -34,6 +39,9 @@ export default {
     },
   },
   mounted: function () {
+    const progress = useProgressStore();
+    progress.watchOtherTabs();
+    progress.syncEarned();
     this.checkScreenSize();
     window.addEventListener('resize', this.checkScreenSize);
   },

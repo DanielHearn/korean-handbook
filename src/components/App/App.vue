@@ -1,6 +1,7 @@
 <template>
   <div id="app" :class="{ mobile: mobile }">
     <router-view :mobile="mobile" />
+    <AchievementToast />
   </div>
 </template>
 

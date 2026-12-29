@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-29",
+    "title": "Your learning journey",
+    "changes": [
+      "Added progress tracking across the practice tools, with a pathway and achievements.",
+      "Added backup, import, and reset for your progress."
+    ]
+  },
+  {
+    "date": "2026-12-29",
     "title": "New word categories",
     "changes": [
       "Added Fruits, Vegetables, Food, Ingredients, and Clothing categories."

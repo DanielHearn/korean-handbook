@@ -53,6 +53,7 @@
               </div>
               <BookmarkButton :word="currWord" />
             </div>
+            <WordStatus :item-key="wordKey(currWord)" />
             <div class="TypingGame-word TypingGame-word--nextWord">
               <div
                 v-for="(letter, i) in normalizeKorean(nextWord.k)"

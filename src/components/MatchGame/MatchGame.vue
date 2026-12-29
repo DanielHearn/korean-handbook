@@ -43,10 +43,11 @@
           <div v-if="completedWords.length === numberOfWords" class="match-finished">
             <p class="text">All pairs matched.</p>
           </div>
-          <div v-for="word in completedWords" :key="word.id" class="match-pair">
+          <div v-for="word in completedWords" :key="word.listKey" class="match-pair">
             <span>{{ word.e }}</span>
             <i class="material-icons" aria-hidden="true">link</i>
             <span>{{ word.k }}</span>
+            <WordStatus :item-key="wordKey(word)" />
             <BookmarkButton v-if="completedWords.length === numberOfWords" :word="word" />
           </div>
         </div>

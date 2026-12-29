@@ -32,6 +32,14 @@
           <div class="category-navigation__tools">
             <h3>Practice tools</h3>
             <router-link
+              to="/progress"
+              class="category-navigation__tool"
+              :class="{ active: isProgress }"
+            >
+              <i class="material-icons" aria-hidden="true">route</i>
+              <span>Your Journey</span>
+            </router-link>
+            <router-link
               to="/sentences"
               class="category-navigation__tool"
               :class="{ active: isSentenceBuilder }"
@@ -86,6 +94,14 @@
         />
         <div class="category-navigation__tools">
           <h3>Practice tools</h3>
+          <router-link
+            to="/progress"
+            class="category-navigation__tool"
+            :class="{ active: isProgress }"
+          >
+            <i class="material-icons" aria-hidden="true">route</i>
+            <span>Your Journey</span>
+          </router-link>
           <router-link
             to="/sentences"
             class="category-navigation__tool"

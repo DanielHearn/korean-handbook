@@ -37,6 +37,7 @@
           <BookmarkButton v-if="word.k" :word="word" />
         </div>
       </div>
+      <WordStatus v-if="word.k" :item-key="wordKey(word)" />
       <div class="random-options">
         <h2 class="random-options__heading">Practice settings</h2>
         <div class="tool-options">

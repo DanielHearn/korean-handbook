@@ -4,10 +4,15 @@ import OptionRow from '../OptionRow/OptionRow.vue';
 import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
 import { getRandomIndexFromArray } from './../../static/utilities.js';
 import { Categories } from './../../static/categories.js';
+import { mapActions } from 'pinia';
+import { useProgressStore } from '@/stores/progress';
+import { wordKey } from '@/progress/keys';
+import WordStatus from '../WordStatus/WordStatus.vue';
 
 export default {
   name: 'random-word-generator',
   components: {
+    WordStatus,
     SwitchInput,
     RadioInput,
     OptionRow,
@@ -28,6 +33,17 @@ export default {
     };
   },
   watch: {
+    // A card counts once its translation is visible.
+    showAnswer: function (visible) {
+      if (visible) {
+        this.recordSeen();
+      }
+    },
+    word: function () {
+      if (!this.flashcardMode) {
+        this.recordSeen();
+      }
+    },
     flashcardMode: function () {
       this.showAnswer = false;
     },
@@ -36,6 +52,13 @@ export default {
     },
   },
   methods: {
+    ...mapActions(useProgressStore, ['record']),
+    wordKey,
+    recordSeen() {
+      if (this.word.k) {
+        this.record('flashcard', wordKey(this.word), 'seen');
+      }
+    },
     generateWord: function () {
       if (this.category.id === 'all') {
         const categoriesKeys = Object.keys(Categories);

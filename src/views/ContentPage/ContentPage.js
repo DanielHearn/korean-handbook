@@ -1,6 +1,9 @@
 import { mapState, mapActions } from 'pinia';
 import { useMobileStore } from '@/stores/mobile';
 import { useBookmarksStore } from '@/stores/bookmarks';
+import { useProgressStore } from '@/stores/progress';
+import { summariseWords } from '@/progress/rules';
+import MasteryBar from '../../components/MasteryBar/MasteryBar.vue';
 
 import { Categories } from '../../static/categories.js';
 import MainPanel from '../../components/MainPanel/MainPanel.vue';
@@ -19,6 +22,7 @@ import { BOOKMARKS_CATEGORY_ID, BOOKMARKS_CATEGORY_NAME, TITLES } from '@/static
 export default {
   name: 'ContentPage',
   components: {
+    MasteryBar,
     MainPanel,
     HeaderPanel,
     CategoryNavigation,
@@ -50,6 +54,10 @@ export default {
   computed: {
     ...mapState(useMobileStore, ['mobile', 'categoryMenu']),
     ...mapState(useBookmarksStore, ['bookmarks']),
+    ...mapState(useProgressStore, { progress: 'data' }),
+    summary: function () {
+      return summariseWords(this.progress, this.category?.words || []);
+    },
     canPlayMatch: function () {
       return this.category?.words.length >= MINIMUM_NUMBER_OF_WORDS;
     },

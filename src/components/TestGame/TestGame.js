@@ -1,10 +1,15 @@
 import { getRandomIndexFromArray, shuffleArray } from '../../static/utilities.js';
 import { NUMBER_OF_CHARACTERS } from './constants';
 import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
+import { mapActions } from 'pinia';
+import { useProgressStore } from '@/stores/progress';
+import { wordKey } from '@/progress/keys';
+import WordStatus from '../WordStatus/WordStatus.vue';
 
 export default {
   name: 'Test',
   components: {
+    WordStatus,
     BookmarkButton,
   },
   props: {
@@ -22,6 +27,7 @@ export default {
       currentStep: 1,
       numberOfSteps: 0,
       completed: false,
+      mistakeMade: false,
     };
   },
   watch: {
@@ -30,11 +36,14 @@ export default {
     },
   },
   methods: {
+    wordKey,
+    ...mapActions(useProgressStore, ['record']),
     reset: function () {
       this.word = null;
       this.generatedCharacters = {};
       this.currentStep = 1;
       this.completed = false;
+      this.mistakeMade = false;
       this.selected = {};
       this.generateWord();
     },
@@ -76,10 +85,18 @@ export default {
         this.selected = {};
         if (this.currentStep === this.numberOfSteps) {
           this.completed = true;
+          // Only a word spelled without mistakes counts towards mastery.
+          if (!this.mistakeMade) {
+            this.record('test', wordKey(this.word), 'correct');
+          }
         } else {
           this.currentStep++;
         }
       } else {
+        if (!this.mistakeMade) {
+          this.mistakeMade = true;
+          this.record('test', wordKey(this.word), 'wrong');
+        }
         this.selected = { ...this.selected, [character]: true };
       }
     },

@@ -30,6 +30,14 @@
         <h2>
           <NavigationTabs v-if="!mobile && tabs" :items="tabs" :selected="content" />
         </h2>
+        <MasteryBar
+          v-if="category.words.length"
+          class="content-mastery"
+          :learned="summary.learned"
+          :mastered="summary.mastered"
+          :total="summary.total"
+          unit="words"
+        />
       </header-panel>
       <div v-if="category" class="page-content">
         <p

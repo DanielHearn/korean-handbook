@@ -1,14 +1,18 @@
 import { getRandomIndexFromArray, shuffleArray } from '../../static/utilities.js';
 import TextInput from '../../components/TextInput/TextInput.vue';
-import { mapState } from 'pinia';
+import { mapActions, mapState } from 'pinia';
+import { useProgressStore } from '@/stores/progress';
+import { wordKey } from '@/progress/keys';
 import { useMobileStore } from '@/stores/mobile';
 import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
+import WordStatus from '../WordStatus/WordStatus.vue';
 
 const DURATION = 60;
 
 export default {
   name: 'TypingGame',
   components: {
+    WordStatus,
     TextInput,
     BookmarkButton,
   },
@@ -44,6 +48,7 @@ export default {
       if (this.time === 0) {
         this.completed = true;
         this.value = '';
+        this.recordBest('typing', this.wordsCompleted);
       }
     },
     value: function () {
@@ -77,6 +82,8 @@ export default {
     ...mapState(useMobileStore, ['mobile']),
   },
   methods: {
+    wordKey,
+    ...mapActions(useProgressStore, ['record', 'recordBest']),
     reset: function () {
       this.prevWord = null;
       this.currWord = null;
@@ -111,6 +118,8 @@ export default {
       this.nextWord = this.getRandomWord();
     },
     moveToNextWords: function () {
+      // The word is on screen while typing, so this is practice rather than proof of recall.
+      this.record('typing', wordKey(this.currWord), 'seen');
       this.prevWord = this.currWord;
       this.currWord = this.nextWord;
       this.nextWord = this.getRandomWord();

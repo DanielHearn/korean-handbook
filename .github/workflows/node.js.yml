@@ -33,6 +33,7 @@ jobs:
           cache: 'npm'
           cache-dependency-path: './package-lock.json'
       - run: npm ci
+      - run: npm run check
       - run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
