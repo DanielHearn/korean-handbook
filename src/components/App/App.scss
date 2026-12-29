@@ -714,6 +714,8 @@ button {
         }
         &.active {
           border-left-color: $accent;
+        }
+        &.active:not(.list-item--pinned) {
           background: rgba(255, 255, 255, 0.1);
           a {
             color: $white;

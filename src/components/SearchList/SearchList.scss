@@ -77,6 +77,10 @@
         &:hover:not(.active) {
           background: $darkest;
         }
+        // Keep the active tint opaque so list items don't show through the pinned row
+        &.active {
+          background: linear-gradient(rgba(242, 100, 87, 0.18), rgba(242, 100, 87, 0.18)), $darker;
+        }
       }
       &:hover:not(.active):not(.list-item--pinned) {
         background: rgba(255, 255, 255, 0.08);

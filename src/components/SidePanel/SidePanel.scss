@@ -118,11 +118,17 @@
         }
         &.active {
           border-left-color: $accent;
+        }
+        &.active:not(.list-item--pinned) {
           background: rgba(255, 255, 255, 0.1);
           a {
             color: $white;
             font-weight: $medium-weight;
           }
+        }
+        &.list-item--pinned.active a {
+          color: $white;
+          font-weight: $medium-weight;
         }
         &:hover:not(.active):not(.list-item--pinned) {
           background: rgba(255, 255, 255, 0.08);
