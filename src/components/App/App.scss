@@ -762,8 +762,8 @@ button {
 .category-open,
 .category-close {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: Calc($spacing / 2);
+  right: Calc($spacing / 2);
   padding: Calc($spacing / 2) $spacing;
   z-index: 999;
   font-size: 2rem;
@@ -788,6 +788,24 @@ button {
 
 .category-close {
   color: $white;
+}
+
+.mobile-home-link {
+  position: absolute;
+  top: Calc($spacing / 2);
+  left: Calc($spacing / 2);
+  z-index: 999;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 0.65rem;
+  background: rgba(242, 100, 87, 0.1);
+  color: $accent;
+  &:hover,
+  &:focus-visible {
+    background: rgba(242, 100, 87, 0.18);
+  }
 }
 
 .tool {

@@ -9,6 +9,14 @@
     <main-panel v-if="category" :class="{ hidden: sidePanelOpen }">
       <header-panel>
         <h1>{{ mobile ? title : category.name }}</h1>
+        <router-link
+          v-if="mobile && !categoryMenu"
+          to="/"
+          class="mobile-home-link"
+          aria-label="Home page"
+        >
+          <i class="material-icons" aria-hidden="true">home</i>
+        </router-link>
         <button
           v-if="mobile && !categoryMenu"
           class="category-open"

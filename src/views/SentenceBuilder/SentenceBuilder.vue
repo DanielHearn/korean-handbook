@@ -7,14 +7,17 @@
   >
     <CategoryNavigation content="info" />
     <MainPanel>
-      <router-link to="/" class="sentence-builder__back">
-        <i class="material-icons" aria-hidden="true">arrow_back</i>
-        Back to home
-      </router-link>
-
       <HeaderPanel class="sentence-builder__header">
         <h1>{{ headingText }}</h1>
         <p>{{ directionDescription }}</p>
+        <router-link
+          v-if="mobile && !categoryMenu"
+          to="/"
+          class="mobile-home-link"
+          aria-label="Home page"
+        >
+          <i class="material-icons" aria-hidden="true">home</i>
+        </router-link>
         <button
           v-if="mobile && !categoryMenu"
           class="category-open"

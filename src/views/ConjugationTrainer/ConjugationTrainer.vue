@@ -2,14 +2,17 @@
   <div class="main conjugation-trainer-page">
     <CategoryNavigation content="info" />
     <MainPanel>
-      <router-link to="/" class="conjugation-trainer__back">
-        <i class="material-icons" aria-hidden="true">arrow_back</i>
-        Back to home
-      </router-link>
-
       <HeaderPanel class="conjugation-trainer__header">
         <h1>Conjugate verbs</h1>
         <p>Type the polite form of each verb for the tense shown.</p>
+        <router-link
+          v-if="mobile && !categoryMenu"
+          to="/"
+          class="mobile-home-link"
+          aria-label="Home page"
+        >
+          <i class="material-icons" aria-hidden="true">home</i>
+        </router-link>
         <button
           v-if="mobile && !categoryMenu"
           class="category-open"
