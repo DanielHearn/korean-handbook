@@ -128,3 +128,59 @@
     margin: 0;
   }
 }
+
+// Compact layout on mobile so more of the test fits on screen
+#app.mobile {
+  .tool-content {
+    padding: calc($spacing * 0.75) $spacing calc($spacing * 0.5);
+  }
+
+  .tool-instructions {
+    margin: 0 0 calc($spacing * 0.5);
+    font-size: $xs-size-mobile;
+  }
+
+  .test {
+    &-label {
+      font-size: $xs-size-mobile;
+    }
+
+    &-content {
+      padding-top: 0;
+      gap: calc($spacing * 0.75);
+    }
+
+    &-prompt,
+    &-progress,
+    &-choices-panel {
+      padding: calc($spacing * 0.75) $spacing;
+    }
+
+    &-characters {
+      margin: calc($spacing * 0.5) 0 0;
+      font-size: 1.75rem;
+    }
+
+    &-character {
+      width: 2.5rem;
+      height: 2.75rem;
+    }
+
+    &-choices {
+      flex-wrap: wrap;
+      gap: calc($spacing * 0.4);
+      margin: calc($spacing * 0.5) 0 0;
+    }
+
+    &-choice {
+      margin: 0;
+      button {
+        min-width: 2.5rem;
+      }
+    }
+  }
+
+  .tool-actions--compact {
+    padding: calc($spacing * 0.6) $spacing;
+  }
+}

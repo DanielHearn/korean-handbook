@@ -53,7 +53,7 @@
         </div>
       </div>
     </div>
-    <div class="tool-actions">
+    <div class="tool-actions tool-actions--compact">
       <button :disabled="!completed" class="button--primary" @click="nextWord()">Next word</button>
     </div>
   </div>

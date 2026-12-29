@@ -164,3 +164,72 @@
     margin-left: 0;
   }
 }
+
+// Compact layout on mobile so more of the practice fits on screen
+#app.mobile .conjugation-trainer-page {
+  .main-panel {
+    padding: calc($spacing * 0.5);
+  }
+
+  .conjugation-trainer__header {
+    margin-bottom: calc($spacing * 0.5);
+    padding: calc($spacing * 0.75) calc($spacing * 0.5) 0;
+    p {
+      margin-top: 0.25rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  .conjugation-trainer {
+    padding: calc($spacing * 0.75);
+  }
+
+  .conjugation-trainer__filters {
+    margin-bottom: calc($spacing * 0.75);
+    label {
+      gap: 0.25rem;
+      font-size: 0.8rem;
+    }
+    select {
+      min-height: 2.5rem;
+      padding: 0.45rem 0.6rem;
+    }
+  }
+
+  .conjugation-trainer__exercise {
+    padding-top: calc($spacing * 0.75);
+  }
+
+  .conjugation-trainer__label {
+    margin-bottom: 0.25rem;
+  }
+
+  .conjugation-trainer__verb {
+    font-size: 2.25rem;
+  }
+
+  .conjugation-trainer__meaning {
+    margin: 0.15rem 0 $spacing;
+  }
+
+  .conjugation-trainer__input {
+    margin-bottom: calc($spacing * 0.5);
+  }
+
+  .conjugation-trainer__feedback {
+    min-height: 1.25rem;
+    margin: 0.25rem 0;
+  }
+
+  .conjugation-trainer__reveal {
+    margin: 0.25rem 0;
+  }
+
+  .conjugation-trainer__actions {
+    gap: 0.5rem;
+    margin-top: calc($spacing * 0.5);
+    button {
+      min-height: 2.5rem;
+    }
+  }
+}

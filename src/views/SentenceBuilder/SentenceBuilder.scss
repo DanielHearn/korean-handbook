@@ -243,3 +243,86 @@
     margin-left: 0;
   }
 }
+
+// Compact layout on mobile so more of the practice fits on screen
+#app.mobile .sentence-builder-page {
+  .main-panel {
+    padding: calc($spacing * 0.5);
+  }
+
+  .sentence-builder__header {
+    margin-bottom: calc($spacing * 0.5);
+    padding: calc($spacing * 0.75) calc($spacing * 0.5) 0;
+    p {
+      margin-top: 0.25rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  .sentence-builder {
+    padding: calc($spacing * 0.75);
+  }
+
+  .sentence-builder__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc($spacing * 0.5);
+    margin-bottom: calc($spacing * 0.75);
+    label {
+      gap: 0.25rem;
+      font-size: 0.8rem;
+    }
+    select {
+      min-height: 2.5rem;
+      padding: 0.45rem 0.5rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  .sentence-builder__exercise {
+    padding-top: calc($spacing * 0.75);
+  }
+
+  .sentence-builder__prompt-label,
+  .sentence-builder__section-label {
+    margin-bottom: 0.3rem;
+  }
+
+  .sentence-builder__prompt {
+    margin-bottom: calc($spacing * 0.75);
+    font-size: 1.2rem;
+  }
+
+  .sentence-builder__answer,
+  .sentence-builder__choices {
+    margin-bottom: calc($spacing * 0.75);
+  }
+
+  .sentence-builder__word-list {
+    min-height: 3rem;
+    gap: 0.4rem;
+    padding: 0.5rem;
+  }
+
+  .sentence-builder__word {
+    min-height: 2.25rem;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  .sentence-builder__reveal,
+  .sentence-builder__feedback {
+    margin: 0.4rem 0;
+  }
+
+  .sentence-builder__actions {
+    gap: 0.5rem;
+    button {
+      min-height: 2.5rem;
+    }
+  }
+
+  .sentence-builder__attribution {
+    margin-top: $spacing;
+    padding-top: calc($spacing * 0.5);
+  }
+}

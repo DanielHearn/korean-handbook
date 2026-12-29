@@ -155,3 +155,50 @@
     margin-bottom: 3rem;
   }
 }
+
+// Compact layout on mobile so more of the typing game fits on screen
+#app.mobile {
+  .tool-content {
+    padding: calc($spacing * 0.75) $spacing calc($spacing * 0.5);
+  }
+
+  .tool-instructions {
+    margin: 0 0 calc($spacing * 0.5);
+    font-size: $xs-size-mobile;
+  }
+
+  .TypingGame {
+    &-container {
+      gap: calc($spacing * 0.5);
+    }
+
+    &-stats {
+      margin-top: 0;
+      padding: calc($spacing * 0.6) $spacing;
+      font-size: $s-size-mobile;
+    }
+
+    &-words {
+      padding: calc($spacing * 0.75) $spacing;
+      font-size: $m-size-mobile;
+    }
+
+    &-word:not(:last-child) {
+      margin-bottom: calc($spacing * 0.5);
+    }
+
+    &-currentWordRow {
+      min-height: 2rem;
+      margin-bottom: calc($spacing * 0.5);
+    }
+
+    &-input {
+      padding: calc($spacing * 0.75) $spacing;
+      min-height: 0;
+    }
+
+    &-completionText {
+      margin-bottom: $spacing;
+    }
+  }
+}
