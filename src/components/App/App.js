@@ -15,7 +15,7 @@ export default {
     };
   },
   methods: {
-    ...mapActions(useMobileStore, ['setMobile', 'setMobileMenu']),
+    ...mapActions(useMobileStore, ['setMobile', 'setMobileMenu', 'setCategoryMenu']),
     checkScreenSize: function () {
       this.windowWidth = window.innerWidth;
       this.setMobile(this.windowWidth <= mobileWidth);
@@ -28,6 +28,9 @@ export default {
   watch: {
     $route: function () {
       this.setMobileMenu(false);
+      // Close the mobile category menu here too: pages remount their own
+      // CategoryNavigation on navigation, so its local $route watcher may not run.
+      this.setCategoryMenu(false);
     },
   },
   mounted: function () {
