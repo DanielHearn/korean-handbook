@@ -5,7 +5,7 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint"
+    "lint": "eslint --fix src"
   },
   "repository": {
     "type": "git",
@@ -19,41 +19,26 @@
   "homepage": "https://danielhearn.co.uk/korean-handbook/",
   "dependencies": {
     "core-js": "^3.8.3",
-    "pinia": "^2.0.14",
+    "pinia": "^4.1.1",
     "vue": "^3.2.13",
-    "vue-gtag": "^2.0.1",
-    "vue-router": "^4.0.3"
+    "vue-gtag": "^3.7.1",
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
     "@babel/core": "^7.12.16",
-    "@babel/eslint-parser": "^7.12.16",
     "@vue/cli-plugin-babel": "~5.0.0",
-    "@vue/cli-plugin-eslint": "~5.0.0",
     "@vue/cli-plugin-router": "~5.0.0",
     "@vue/cli-service": "~5.0.0",
-    "eslint": "^7.32.0",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-plugin-prettier-vue": "^4.1.0",
-    "eslint-plugin-vue": "^8.7.1",
-    "prettier": "^2.7.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier-vue": "^5.0.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
     "sass": "^1.52.3",
     "sass-loader": "^13.0.0",
-    "vue-cli-plugin-pinia": "~0.1.3"
-  },
-  "eslintConfig": {
-    "root": true,
-    "env": {
-      "node": true
-    },
-    "extends": [
-      "plugin:vue/vue3-essential",
-      "plugin:prettier/recommended",
-      "eslint:recommended"
-    ],
-    "parserOptions": {
-      "parser": "@babel/eslint-parser"
-    },
-    "rules": {}
+    "vue-cli-plugin-pinia": "^0.2.4",
+    "vue-eslint-parser": "^10.5.1"
   },
   "browserslist": [
     "> 1%",
