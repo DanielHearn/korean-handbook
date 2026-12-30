@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-30",
+    "title": "Pronunciation audio",
+    "changes": [
+      "Added a speaker button to hear Korean words read aloud.",
+      "The button only appears when your device has a Korean voice installed."
+    ]
+  },
+  {
     "date": "2026-12-29",
     "title": "Your learning journey",
     "changes": [
