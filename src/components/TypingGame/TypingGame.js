@@ -3,6 +3,7 @@ import TextInput from '../../components/TextInput/TextInput.vue';
 import { mapActions, mapState } from 'pinia';
 import { useProgressStore } from '@/stores/progress';
 import { wordKey } from '@/progress/keys';
+import { practiceWords } from '@/progress/rules';
 import { useMobileStore } from '@/stores/mobile';
 import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
 import WordStatus from '../WordStatus/WordStatus.vue';
@@ -21,6 +22,10 @@ export default {
       type: Object,
       required: true,
     },
+    hideMastered: {
+      type: Boolean,
+      default: false,
+    },
   },
   data: function () {
     return {
@@ -37,6 +42,9 @@ export default {
   },
   watch: {
     category: function () {
+      this.reset();
+    },
+    hideMastered: function () {
       this.reset();
     },
     started: function () {
@@ -80,10 +88,15 @@ export default {
       }
     },
     ...mapState(useMobileStore, ['mobile']),
+    ...mapState(useProgressStore, { progressData: 'data' }),
   },
   methods: {
     wordKey,
     ...mapActions(useProgressStore, ['record', 'recordBest']),
+    // Read for each word, so words mastered earlier in the session drop out of the pool.
+    practicePool: function () {
+      return practiceWords(this.progressData, this.category.words, this.hideMastered, 'typing');
+    },
     reset: function () {
       this.prevWord = null;
       this.currWord = null;
@@ -110,7 +123,8 @@ export default {
       this.time = DURATION;
     },
     getRandomWord: function () {
-      return this.category.words[getRandomIndexFromArray(this.category.words)];
+      const words = this.practicePool();
+      return words[getRandomIndexFromArray(words)];
     },
     start: function () {
       this.prevWord = null;

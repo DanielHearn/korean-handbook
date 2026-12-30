@@ -1,8 +1,17 @@
 // Everything shown to the learner is worked out from saved progress here. Changing a target or
 // adding an achievement needs no data migration.
 import { Categories } from '../static/categories.js';
+import { MINIMUM_NUMBER_OF_WORDS } from '../components/MatchGame/constants.js';
 import { wordKey } from './keys.js';
 import { createEmptyProgress, TOOLS } from './schema.js';
+
+// Fewest unmastered words a tool needs before "hide mastered" can be used with it.
+export const PRACTICE_MINIMUM = {
+  flashcard: 2,
+  match: MINIMUM_NUMBER_OF_WORDS,
+  test: 1,
+  typing: 1,
+};
 
 // Share of a category's words to master before the category counts as complete.
 const CATEGORY_TARGET = 0.8;
@@ -28,6 +37,16 @@ export const summariseKeys = (data, keys) => ({
 
 export const summariseWords = (data, words) =>
   summariseKeys(data, [...new Set(words.map(wordKey))]);
+
+// The words a tool should draw from. Falls back to every word when hiding mastered ones would
+// leave fewer than the tool needs, so a tool never runs out of words.
+export const practiceWords = (data, words, hideMastered, tool) => {
+  if (!hideMastered) {
+    return words;
+  }
+  const unmastered = words.filter((word) => !data.items[wordKey(word)]?.masteredAt);
+  return unmastered.length >= PRACTICE_MINIMUM[tool] ? unmastered : words;
+};
 
 export const computeStats = (data) => {
   const entries = Object.entries(data.items);

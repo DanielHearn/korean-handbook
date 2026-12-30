@@ -2,8 +2,9 @@ import { mapState, mapActions } from 'pinia';
 import { useMobileStore } from '@/stores/mobile';
 import { useBookmarksStore } from '@/stores/bookmarks';
 import { useProgressStore } from '@/stores/progress';
-import { summariseWords } from '@/progress/rules';
+import { PRACTICE_MINIMUM, summariseWords } from '@/progress/rules';
 import MasteryBar from '../../components/MasteryBar/MasteryBar.vue';
+import MasteredFilter from '../../components/MasteredFilter/MasteredFilter.vue';
 
 import { Categories } from '../../static/categories.js';
 import MainPanel from '../../components/MainPanel/MainPanel.vue';
@@ -32,6 +33,7 @@ export default {
     MatchGame,
     TestGame,
     TypingGame,
+    MasteredFilter,
   },
   props: {
     id: {
@@ -49,6 +51,7 @@ export default {
     return {
       sidePanelOpen: false,
       sidePanelOpenInitially: false,
+      hideMastered: false,
     };
   },
   computed: {
@@ -57,6 +60,10 @@ export default {
     ...mapState(useProgressStore, { progress: 'data' }),
     summary: function () {
       return summariseWords(this.progress, this.category?.words || []);
+    },
+    // Only the practice tools can hide mastered words. Undefined for every other tab.
+    practiceMinimum: function () {
+      return PRACTICE_MINIMUM[this.content];
     },
     canPlayMatch: function () {
       return this.category?.words.length >= MINIMUM_NUMBER_OF_WORDS;

@@ -4,9 +4,10 @@ import OptionRow from '../OptionRow/OptionRow.vue';
 import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
 import { getRandomIndexFromArray } from './../../static/utilities.js';
 import { Categories } from './../../static/categories.js';
-import { mapActions } from 'pinia';
+import { mapActions, mapState } from 'pinia';
 import { useProgressStore } from '@/stores/progress';
 import { wordKey } from '@/progress/keys';
+import { practiceWords } from '@/progress/rules';
 import WordStatus from '../WordStatus/WordStatus.vue';
 
 export default {
@@ -23,6 +24,10 @@ export default {
       type: Object,
       required: true,
     },
+    hideMastered: {
+      type: Boolean,
+      default: false,
+    },
   },
   data: function () {
     return {
@@ -31,6 +36,9 @@ export default {
       languageDirection: 'toEnglish',
       showAnswer: false,
     };
+  },
+  computed: {
+    ...mapState(useProgressStore, { progressData: 'data' }),
   },
   watch: {
     // A card counts once its translation is visible.
@@ -48,6 +56,9 @@ export default {
       this.showAnswer = false;
     },
     category: function () {
+      this.generateWord();
+    },
+    hideMastered: function () {
       this.generateWord();
     },
   },
@@ -73,7 +84,8 @@ export default {
       }
     },
     setWordFromCategory(category) {
-      const filteredWords = category.words.filter((word) => word !== this.word);
+      const pool = practiceWords(this.progressData, category.words, this.hideMastered, 'flashcard');
+      const filteredWords = pool.filter((word) => word !== this.word);
       if (filteredWords.length) {
         const wordIndex = getRandomIndexFromArray(filteredWords);
         const word = filteredWords[wordIndex];

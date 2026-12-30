@@ -55,13 +55,34 @@
           :columns="category.columns"
           empty-message="No bookmarked words yet. Bookmark words from a category to see them here."
         />
+        <MasteredFilter
+          v-if="practiceMinimum && summary.total >= practiceMinimum"
+          :hide-mastered="hideMastered"
+          :total="summary.total"
+          :unmastered="summary.total - summary.mastered"
+          :minimum="practiceMinimum"
+          @change="hideMastered = $event"
+        />
         <RandomWordGenerator
           v-if="content === 'flashcard' && category.words.length"
           :category="category"
+          :hide-mastered="hideMastered"
         />
-        <MatchGame v-if="content === 'match' && canPlayMatch" :category="category" />
-        <TestGame v-if="content === 'test' && category.words.length" :category="category" />
-        <TypingGame v-if="content === 'typing' && category.words.length" :category="category" />
+        <MatchGame
+          v-if="content === 'match' && canPlayMatch"
+          :category="category"
+          :hide-mastered="hideMastered"
+        />
+        <TestGame
+          v-if="content === 'test' && category.words.length"
+          :category="category"
+          :hide-mastered="hideMastered"
+        />
+        <TypingGame
+          v-if="content === 'typing' && category.words.length"
+          :category="category"
+          :hide-mastered="hideMastered"
+        />
       </div>
     </main-panel>
     <NavigationTabs v-if="mobile && tabs" :items="tabs" :selected="content" />

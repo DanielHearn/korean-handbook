@@ -6,5 +6,9 @@ export default {
       required: true,
       default: false,
     },
+    disabled: {
+      type: Boolean,
+      default: false,
+    },
   },
 };

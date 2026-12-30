@@ -1,9 +1,10 @@
 import { getRandomIndexFromArray, shuffleArray } from '../../static/utilities.js';
 import { NUMBER_OF_CHARACTERS } from './constants';
 import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
-import { mapActions } from 'pinia';
+import { mapActions, mapState } from 'pinia';
 import { useProgressStore } from '@/stores/progress';
 import { wordKey } from '@/progress/keys';
+import { practiceWords } from '@/progress/rules';
 import WordStatus from '../WordStatus/WordStatus.vue';
 
 export default {
@@ -16,6 +17,10 @@ export default {
     category: {
       type: Object,
       required: true,
+    },
+    hideMastered: {
+      type: Boolean,
+      default: false,
     },
   },
   data: function () {
@@ -34,10 +39,20 @@ export default {
     category: function () {
       this.reset();
     },
+    hideMastered: function () {
+      this.reset();
+    },
+  },
+  computed: {
+    ...mapState(useProgressStore, { progressData: 'data' }),
   },
   methods: {
     wordKey,
     ...mapActions(useProgressStore, ['record']),
+    // Read for each word, so words mastered earlier in the session drop out of the pool.
+    practicePool: function () {
+      return practiceWords(this.progressData, this.category.words, this.hideMastered, 'test');
+    },
     reset: function () {
       this.word = null;
       this.generatedCharacters = {};
@@ -48,14 +63,15 @@ export default {
       this.generateWord();
     },
     generateWord: function () {
-      const words = this.category.words;
-      const wordIndex = getRandomIndexFromArray(words);
-      const newWord = words[wordIndex];
+      const pool = this.practicePool();
+      const newWord = pool[getRandomIndexFromArray(pool)];
       this.numberOfSteps = newWord.k.length;
 
+      // Wrong characters still come from the whole category, so a small pool does not make the
+      // choices too easy.
       const koreanCharacters = new Set();
-      words.forEach((otherWord, otherWordIndex) => {
-        if (otherWordIndex !== wordIndex) {
+      this.category.words.forEach((otherWord) => {
+        if (otherWord !== newWord) {
           for (const character of otherWord.k) {
             if (character !== ' ') {
               koreanCharacters.add(character);

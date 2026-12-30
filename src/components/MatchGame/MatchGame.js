@@ -1,8 +1,9 @@
 import { getRandomIndexFromArray, shuffleArray } from '../../static/utilities.js';
 import { NUMBER_OF_WORDS } from './constants';
-import { mapActions } from 'pinia';
+import { mapActions, mapState } from 'pinia';
 import { useProgressStore } from '@/stores/progress';
 import { wordKey } from '@/progress/keys';
+import { practiceWords } from '@/progress/rules';
 import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
 import WordStatus from '../WordStatus/WordStatus.vue';
 
@@ -16,6 +17,10 @@ export default {
     category: {
       type: Object,
       required: true,
+    },
+    hideMastered: {
+      type: Boolean,
+      default: false,
     },
   },
   data: function () {
@@ -33,6 +38,9 @@ export default {
   },
   watch: {
     category: function () {
+      this.reset();
+    },
+    hideMastered: function () {
       this.reset();
     },
     selected: {
@@ -66,18 +74,22 @@ export default {
       deep: true,
     },
   },
+  computed: {
+    ...mapState(useProgressStore, { progressData: 'data' }),
+  },
   methods: {
     wordKey,
     ...mapActions(useProgressStore, ['record']),
+    // Read at the start of each round, so a word mastered during a round stays in it.
+    practicePool: function () {
+      return practiceWords(this.progressData, this.category.words, this.hideMastered, 'match');
+    },
     generateWords: function () {
       const newWords = [];
       const newWordIndexes = [];
-      const words = this.category.words;
-      this.numberOfWords =
-        this.category.words.length <= NUMBER_OF_WORDS
-          ? this.category.words.length
-          : NUMBER_OF_WORDS;
-      if (this.category.words.length <= NUMBER_OF_WORDS) {
+      const words = this.practicePool();
+      this.numberOfWords = words.length <= NUMBER_OF_WORDS ? words.length : NUMBER_OF_WORDS;
+      if (words.length <= NUMBER_OF_WORDS) {
         words.forEach((word, i) => {
           newWords.push(word);
           newWordIndexes.push(i);
@@ -123,10 +135,6 @@ export default {
       this.completedWords = [];
       this.unsortedWords = [];
       this.incorrect = null;
-      this.numberOfWords =
-        this.category.words.length <= NUMBER_OF_WORDS
-          ? this.category.words.length
-          : NUMBER_OF_WORDS;
       this.generateWords();
     },
     nextWords: function () {
@@ -155,7 +163,7 @@ export default {
     this.generateWords();
   },
   created() {
-    this.numberOfWords =
-      this.category.words.length <= NUMBER_OF_WORDS ? this.category.words.length : NUMBER_OF_WORDS;
+    const words = this.practicePool();
+    this.numberOfWords = words.length <= NUMBER_OF_WORDS ? words.length : NUMBER_OF_WORDS;
   },
 };

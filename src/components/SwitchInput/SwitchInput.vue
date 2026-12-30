@@ -1,10 +1,12 @@
 <template>
   <div
     class="switch-input"
-    :class="{ 'switch-input--active': value }"
+    :class="{ 'switch-input--active': value, 'switch-input--disabled': disabled }"
     @click="
       () => {
-        $emit('change', !value);
+        if (!disabled) {
+          $emit('change', !value);
+        }
       }
     "
   >
