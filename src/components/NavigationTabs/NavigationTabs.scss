@@ -105,6 +105,7 @@
       height: 100%;
       min-height: 100%;
       border-right: 0;
+      border-radius: 0;
       padding: 0.35rem 0.25rem;
       text-align: center;
       text-decoration: none !important;
@@ -125,6 +126,11 @@
     .tabs-item:not(.tabs-item--selected) a:focus-visible {
       color: $white;
       background: $darkest;
+    }
+    // Selected tab: white text on the dark background for strong contrast
+    .tabs-item--selected a {
+      color: $white !important;
+      background: $darkest !important;
     }
   }
 }
