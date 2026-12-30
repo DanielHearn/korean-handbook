@@ -39,7 +39,7 @@
             </select>
           </label>
           <label>
-            <span>Estimated difficulty</span>
+            <span>Difficulty</span>
             <select v-model="selectedDifficulty">
               <option value="all">Any difficulty</option>
               <option value="beginner">Beginner</option>

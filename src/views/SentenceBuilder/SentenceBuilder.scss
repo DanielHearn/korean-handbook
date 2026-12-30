@@ -31,7 +31,7 @@
 
 .sentence-builder__filters {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: $spacing;
   margin-bottom: $spacing * 1.5;
   label {
@@ -262,7 +262,6 @@
   }
 
   .sentence-builder__filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: calc($spacing * 0.5);
     margin-bottom: calc($spacing * 0.75);
     label {
