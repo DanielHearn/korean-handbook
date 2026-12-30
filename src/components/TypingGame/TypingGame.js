@@ -7,6 +7,7 @@ import { practiceWords } from '@/progress/rules';
 import { useMobileStore } from '@/stores/mobile';
 import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
 import WordStatus from '../WordStatus/WordStatus.vue';
+import SpeakButton from '../SpeakButton/SpeakButton.vue';
 
 const DURATION = 60;
 
@@ -16,6 +17,7 @@ export default {
     WordStatus,
     TextInput,
     BookmarkButton,
+    SpeakButton,
   },
   props: {
     category: {

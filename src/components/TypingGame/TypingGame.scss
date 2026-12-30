@@ -101,6 +101,11 @@
       flex: 0 0 auto;
       top: 0.5em;
     }
+    .speak-button {
+      position: absolute;
+      left: 0;
+      top: 0.5em;
+    }
   }
   &-word {
     display: flex;

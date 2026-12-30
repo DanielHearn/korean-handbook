@@ -54,6 +54,17 @@
         justify-content: space-between;
         gap: calc($spacing / 2);
       }
+      // Sits just left of the bookmark toggle, at the same height.
+      .speak-button {
+        position: absolute;
+        top: 50%;
+        right: calc($spacing + 2.25rem);
+        transform: translateY(-50%);
+        width: 2rem;
+        min-width: 2rem;
+        height: 2rem;
+        min-height: 2rem;
+      }
       .bookmark-toggle {
         display: inline-flex;
         position: absolute;

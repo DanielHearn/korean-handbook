@@ -76,6 +76,12 @@
       top: $spacing;
       right: $spacing;
     }
+    // Top-left, so it never overlaps the bookmark button on the right.
+    .speak-button {
+      position: absolute;
+      top: $spacing;
+      left: $spacing;
+    }
   }
 
   .text {

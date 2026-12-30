@@ -13,6 +13,7 @@
               {{ word.k }}
             </p>
             <p v-else class="text">{{ word.e }}</p>
+            <SpeakButton v-if="word.k && languageDirection === 'toEnglish'" :text="word.k" />
             <BookmarkButton v-if="word.k" :word="word" />
           </div>
           <div class="random-flashcard random-flashcard--dark">
@@ -21,6 +22,7 @@
                 {{ word.e }}
               </p>
               <p v-else class="text">{{ word.k }}</p>
+              <SpeakButton v-if="word.k && languageDirection === 'toKorean'" :text="word.k" />
             </template>
             <template v-else>
               <p class="text text--bold">Click for translation</p>
@@ -30,6 +32,7 @@
         <div v-else class="random-flashcards">
           <div class="random-flashcard random-flashcard--light">
             <p class="text">{{ word.k }}</p>
+            <SpeakButton v-if="word.k" :text="word.k" />
           </div>
           <div class="random-flashcard random-flashcard--dark">
             <p class="text">{{ word.e }}</p>

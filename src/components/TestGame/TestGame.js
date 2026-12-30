@@ -6,12 +6,14 @@ import { useProgressStore } from '@/stores/progress';
 import { wordKey } from '@/progress/keys';
 import { practiceWords } from '@/progress/rules';
 import WordStatus from '../WordStatus/WordStatus.vue';
+import SpeakButton from '../SpeakButton/SpeakButton.vue';
 
 export default {
   name: 'Test',
   components: {
     WordStatus,
     BookmarkButton,
+    SpeakButton,
   },
   props: {
     category: {

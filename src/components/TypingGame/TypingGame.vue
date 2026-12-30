@@ -52,6 +52,7 @@
                     <i class="material-icons">arrow_forward</i>
                   </span>
                 </div>
+                <SpeakButton :text="currWord.k" />
                 <BookmarkButton :word="currWord" />
               </div>
               <WordStatus class="TypingGame-status" :item-key="wordKey(currWord)" />

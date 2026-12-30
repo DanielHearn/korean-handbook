@@ -2,6 +2,7 @@ import SwitchInput from '../SwitchInput/SwitchInput.vue';
 import RadioInput from '../RadioInput/RadioInput.vue';
 import OptionRow from '../OptionRow/OptionRow.vue';
 import BookmarkButton from '../BookmarkButton/BookmarkButton.vue';
+import SpeakButton from '../SpeakButton/SpeakButton.vue';
 import { getRandomIndexFromArray } from './../../static/utilities.js';
 import { Categories } from './../../static/categories.js';
 import { mapActions, mapState } from 'pinia';
@@ -18,6 +19,7 @@ export default {
     RadioInput,
     OptionRow,
     BookmarkButton,
+    SpeakButton,
   },
   props: {
     category: {

@@ -23,6 +23,7 @@
         <p v-for="column in columns" :key="column.id" class="text" :data-slug="column.id">
           <span v-if="column.id === 'k'" class="word-value">
             <span>{{ word[column.id] }}</span>
+            <SpeakButton :text="word[column.id]" />
             <button
               class="bookmark-toggle"
               type="button"

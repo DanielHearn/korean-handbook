@@ -32,6 +32,10 @@
                 <span v-else> </span>
               </li>
             </ul>
+            <!-- Kept in place before completion so the layout does not jump when it appears. -->
+            <div class="test-speak">
+              <SpeakButton v-if="completed" :text="word.k" />
+            </div>
           </div>
           <div class="test-choices-panel">
             <span class="test-label">Choose the next character</span>

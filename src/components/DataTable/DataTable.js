@@ -3,12 +3,14 @@ import { mapState, mapActions } from 'pinia';
 import { useBookmarksStore } from '@/stores/bookmarks';
 import { wordKey } from '@/progress/keys';
 import WordStatus from '../WordStatus/WordStatus.vue';
+import SpeakButton from '../SpeakButton/SpeakButton.vue';
 
 export default {
   name: 'DataTable',
   components: {
     SearchInput,
     WordStatus,
+    SpeakButton,
   },
   props: {
     columns: {
