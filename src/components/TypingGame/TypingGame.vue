@@ -33,27 +33,29 @@
               </template>
               <div v-else>-----</div>
             </div>
-            <div class="TypingGame-currentWordRow">
-              <div class="TypingGame-word TypingGame-word--currWord">
-                <div
-                  v-for="(letter, i) in normalizeKorean(currWord.k)"
-                  :key="i"
-                  class="TypingGame-letter"
-                  :class="{
-                    'TypingGame-letter--valid': matchingLetters[i] === true,
-                    'TypingGame-letter--invalid':
-                      matchingLetters[i] === false && i < value?.length - 1,
-                  }"
-                >
-                  {{ letter }}
+            <div class="TypingGame-current">
+              <div class="TypingGame-currentWordRow">
+                <div class="TypingGame-word TypingGame-word--currWord">
+                  <div
+                    v-for="(letter, i) in normalizeKorean(currWord.k)"
+                    :key="i"
+                    class="TypingGame-letter"
+                    :class="{
+                      'TypingGame-letter--valid': matchingLetters[i] === true,
+                      'TypingGame-letter--invalid':
+                        matchingLetters[i] === false && i < value?.length - 1,
+                    }"
+                  >
+                    {{ letter }}
+                  </div>
+                  <span class="TypingGame-arrow">
+                    <i class="material-icons">arrow_forward</i>
+                  </span>
                 </div>
-                <span class="TypingGame-arrow">
-                  <i class="material-icons">arrow_forward</i>
-                </span>
+                <BookmarkButton :word="currWord" />
               </div>
-              <BookmarkButton :word="currWord" />
+              <WordStatus class="TypingGame-status" :item-key="wordKey(currWord)" />
             </div>
-            <WordStatus :item-key="wordKey(currWord)" />
             <div class="TypingGame-word TypingGame-word--nextWord">
               <div
                 v-for="(letter, i) in normalizeKorean(nextWord.k)"

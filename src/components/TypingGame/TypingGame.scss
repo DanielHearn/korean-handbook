@@ -73,6 +73,18 @@
     justify-content: space-between;
     gap: $spacing;
   }
+  // Groups the active word with its status so the status reads as belonging to it
+  &-current {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc($spacing * 0.25);
+    width: 100%;
+    margin-bottom: $spacing;
+  }
+  &-status {
+    margin: 0;
+  }
   &-currentWordRow {
     display: flex;
     position: relative;
@@ -80,7 +92,6 @@
     min-height: 2.5rem;
     align-items: center;
     justify-content: center;
-    margin-bottom: $spacing;
     .TypingGame-word {
       margin-bottom: 0;
     }
@@ -187,9 +198,13 @@
       margin-bottom: calc($spacing * 0.5);
     }
 
+    &-current {
+      gap: 0;
+      margin-bottom: calc($spacing * 0.5);
+    }
+
     &-currentWordRow {
       min-height: 2rem;
-      margin-bottom: calc($spacing * 0.5);
     }
 
     &-input {
