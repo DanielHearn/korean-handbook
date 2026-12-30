@@ -70,6 +70,14 @@ export default {
         this.record('flashcard', wordKey(this.word), 'seen');
       }
     },
+    // Only offered once the translation is showing, so the learner has judged their own answer.
+    markCorrect() {
+      if (!this.word.k) {
+        return;
+      }
+      this.record('flashcard', wordKey(this.word), 'correct');
+      this.generateWord();
+    },
     generateWord: function () {
       if (this.category.id === 'all') {
         const categoriesKeys = Object.keys(Categories);

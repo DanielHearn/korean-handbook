@@ -67,6 +67,14 @@
       >
         Show Answer
       </button>
+      <button
+        v-if="flashcardMode"
+        class="button--secondary"
+        :disabled="!showAnswer || !word.k"
+        @click="markCorrect"
+      >
+        I got it right
+      </button>
     </div>
   </div>
 </template>
