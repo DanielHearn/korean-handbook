@@ -1,5 +1,10 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "Health category",
+    "changes": ["Added a Health category with 22 words."]
+  },
+  {
     "date": "2026-12-30",
     "title": "Pronunciation audio",
     "changes": [
